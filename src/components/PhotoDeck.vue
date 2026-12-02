@@ -1,39 +1,47 @@
 <template>
-	<!-- one dog's photo deck: photos auto-cycle while it's on screen and nobody is tabbed into it;
-	     the pager shows how many there are. `loading` goes before `src`: Vue sets attributes in
-	     template order, and a src set first fetches eagerly -->
-	<figure ref="deckEl" class="dog" @focusin="onFocusIn" @focusout="onFocusOut">
-		<button
-			type="button"
-			class="dog__frame"
-			:aria-label="DOG_DECK_LABELS.next(dog.name)"
-			@click="show(active + 1)"
+	<!-- a photo deck: photos auto-cycle while it's on screen and nobody is tabbed into it; the pager
+	     shows how many there are. `loading` goes before `src`: Vue sets attributes in template
+	     order, and a src set first fetches eagerly -->
+	<figure
+		ref="deckEl"
+		class="deck"
+		:class="{ 'deck--named': showName }"
+		@focusin="onFocusIn"
+		@focusout="onFocusOut"
+	>
+		<component
+			:is="cycles ? 'button' : 'div'"
+			:type="cycles ? 'button' : null"
+			class="deck__frame"
+			:aria-label="cycles ? DECK_LABELS.next(name) : null"
+			@click="cycles && show(active + 1)"
 		>
 			<img
-				v-for="(photo, i) in dog.photos"
+				v-for="(photo, i) in photos"
 				:key="photo"
 				loading="lazy"
 				decoding="async"
 				:src="photo"
-				:alt="i === active ? DOG_DECK_LABELS.photo(dog.name) : ''"
+				:alt="i === active ? DECK_LABELS.photo(name) : ''"
 				:aria-hidden="i === active ? null : 'true'"
-				class="dog__photo"
+				class="deck__photo"
 				:class="{ 'is-active': i === active }"
 			/>
-		</button>
-		<div class="dog__pager">
+		</component>
+		<div v-if="cycles" class="deck__pager">
 			<button
-				v-for="(photo, i) in dog.photos"
+				v-for="(photo, i) in photos"
 				:key="photo"
 				type="button"
-				class="dog__page"
-				:aria-label="DOG_DECK_LABELS.page(dog.name, i + 1, dog.photos.length)"
+				class="deck__page"
+				:aria-label="DECK_LABELS.page(name, i + 1, photos.length)"
 				:aria-current="i === active ? 'true' : null"
 				@click="show(i)"
 			/>
 		</div>
-		<figcaption class="dog__name">
-			{{ dog.name }}<span class="dog__years">{{ dog.years }}</span>
+		<figcaption class="deck__caption">
+			<span v-if="showName">{{ name }}</span
+			><span v-if="$slots.default" class="deck__detail"><slot /></span>
 		</figcaption>
 	</figure>
 </template>
@@ -41,18 +49,23 @@
 <script setup>
 	import { onActivated, onBeforeUnmount, onDeactivated, onMounted, ref } from 'vue'
 	import { prefersReducedMotion } from '@/composables/usePrefersReducedMotion'
-	import { DOG_DECK_INTERVAL_MS } from '@/constants/aboutLife'
-	import { DOG_DECK_LABELS, DOGS } from '@/data/aboutLife'
+	import { PHOTO_DECK_INTERVAL_MS } from '@/constants/aboutLife'
+	import { DECK_LABELS } from '@/data/aboutLife'
 
 	const props = defineProps({
-		// one entry of DOGS
-		dog: { type: Object, required: true },
+		name: { type: String, required: true },
+		// a single photo shows still, with no pager
+		photos: { type: Array, required: true },
+		// this deck's place on the shared clock, as a fraction of a beat, so decks never swap together
+		phase: { type: Number, default: 0 },
+		// off when the subject is obvious; the name still labels the photo for screen readers
+		showName: { type: Boolean, default: true },
 	})
 
+	const cycles = props.photos.length > 1
 	const active = ref(0)
 	const deckEl = ref(null)
-	// every deck rides one clock, offset by its place in DOGS, so two on screen never swap together
-	const phase = (DOGS.indexOf(props.dog) / DOGS.length) * DOG_DECK_INTERVAL_MS
+	const offset = props.phase * PHOTO_DECK_INTERVAL_MS
 
 	// Every reason the beat holds; it runs only while none of them does.
 	const holds = {
@@ -64,13 +77,13 @@
 	let timer = 0
 	let observer = null
 
-	const running = () => !prefersReducedMotion() && !Object.values(holds).some(Boolean)
+	const running = () => cycles && !prefersReducedMotion() && !Object.values(holds).some(Boolean)
 
 	// the wait to this deck's next beat, never under half a beat: a photo that just showed (picked,
 	// or the deck just scrolled in) gets looked at, and an early timer can't double-step
 	function untilBeat() {
-		const wait = DOG_DECK_INTERVAL_MS - ((Date.now() - phase) % DOG_DECK_INTERVAL_MS)
-		return wait < DOG_DECK_INTERVAL_MS / 2 ? wait + DOG_DECK_INTERVAL_MS : wait
+		const wait = PHOTO_DECK_INTERVAL_MS - ((Date.now() - offset) % PHOTO_DECK_INTERVAL_MS)
+		return wait < PHOTO_DECK_INTERVAL_MS / 2 ? wait + PHOTO_DECK_INTERVAL_MS : wait
 	}
 
 	function schedule() {
@@ -79,7 +92,7 @@
 	}
 
 	function show(index) {
-		const count = props.dog.photos.length
+		const count = props.photos.length
 		active.value = (index + count) % count
 		schedule()
 	}
@@ -97,6 +110,7 @@
 	const onVisibility = () => hold('hidden', document.visibilityState !== 'visible')
 
 	onMounted(() => {
+		if (!cycles) return
 		document.addEventListener('visibilitychange', onVisibility)
 		if (typeof IntersectionObserver === 'undefined') {
 			hold('offscreen', false)
@@ -128,6 +142,9 @@
 	$corner-step: 4px;
 	$corner-steps: 3;
 	$ring-px: 2px;
+	// on a phone the photo sits beside its caption, at about half the column
+	$row-photo: min(9.5rem, 46%);
+	$row-gap: 1rem;
 
 	// A clip-path polygon with a pixel staircase cut into each corner, traced clockwise from the
 	// top-left corner's left edge; the other corners mirror it.
@@ -156,12 +173,12 @@
 		@return polygon($points);
 	}
 
-	.dog {
+	.deck {
 		margin: 0;
 	}
 
-	// the photo button: a thin pixel ring with stepped corners, lifting a step on hover
-	.dog__frame {
+	// a thin pixel ring with stepped corners; a deck that cycles lifts a step on hover
+	.deck__frame {
 		position: relative;
 		display: block;
 		width: 100%;
@@ -173,7 +190,7 @@
 		clip-path: stepped($corner-step, $corner-steps);
 		transition: transform 0.2s steps(2, end);
 
-		&:hover,
+		&:is(button):hover,
 		&:focus-visible {
 			background: rgba($yellow, 0.6);
 			transform: translateY(-2px);
@@ -181,7 +198,7 @@
 	}
 
 	// opaque backing inside the ring, so a crossfade never shows the ring colour through the photos
-	.dog__frame::before {
+	.deck__frame::before {
 		content: '';
 		position: absolute;
 		inset: $ring-px;
@@ -190,7 +207,7 @@
 	}
 
 	// square crops fill the ring; only the active photo shows, stepped-crossfaded
-	.dog__photo {
+	.deck__photo {
 		position: absolute;
 		inset: $ring-px;
 		width: calc(100% - #{2 * $ring-px});
@@ -201,17 +218,17 @@
 		transition: opacity 0.35s steps(5, end);
 	}
 
-	.dog__photo.is-active {
+	.deck__photo.is-active {
 		opacity: 1;
 	}
 
-	.dog__pager {
+	.deck__pager {
 		display: flex;
 		justify-content: center;
 		margin-top: 0.35rem;
 	}
 
-	.dog__page {
+	.deck__page {
 		display: grid;
 		place-items: center;
 		width: $page-hit;
@@ -238,22 +255,22 @@
 	}
 
 	// the showing photo, in the gold the site marks "you are here" with
-	.dog__page[aria-current='true']::before {
+	.deck__page[aria-current='true']::before {
 		background: $yellow;
 		box-shadow: 0 0 6px 1px rgba($yellow, 0.55);
 	}
 
-	.dog__name {
+	.deck__caption {
 		margin-top: 0.35rem;
 		font-family: $font-pixel;
 		font-size: px8(1);
 		text-align: center;
-		color: rgba(255, 255, 255, 0.85);
-		text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+		color: rgba($white, 0.85);
+		text-shadow: 0 1px 4px rgba($black, 0.9);
 	}
 
-	// the years sit a step under the name, so the closed range and the open one read as a pair
-	.dog__years {
+	// the detail sits a step under the name, so a closed range and an open one read as a pair
+	.deck__detail {
 		display: block;
 		margin-top: 0.3rem;
 		font-family: $font-terminal;
@@ -261,9 +278,37 @@
 		color: $text-caption;
 	}
 
+	// with no name above it, the detail starts the caption
+	.deck__detail:first-child {
+		margin-top: 0;
+	}
+
+	// A full-width photo would split its story on a phone; as a row beside its name it heads it.
+	@media (max-width: $breakpoint-mobile) {
+		.deck--named {
+			display: grid;
+			grid-template-columns: $row-photo 1fr;
+			column-gap: $row-gap;
+			align-items: center;
+		}
+
+		// spans the pager's row too, so it centres on the photo alone
+		.deck--named .deck__caption {
+			grid-column: 2;
+			grid-row: 1 / span 2;
+			margin-top: 0;
+			font-size: px8(2);
+			text-align: left;
+		}
+
+		.deck--named .deck__detail {
+			margin-top: 0.6rem;
+		}
+	}
+
 	// photo swaps become instant cuts
 	@media (prefers-reduced-motion: reduce) {
-		.dog__photo {
+		.deck__photo {
 			transition: none;
 		}
 	}

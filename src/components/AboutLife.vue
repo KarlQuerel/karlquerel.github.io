@@ -4,15 +4,27 @@
 		<div class="life-slot">
 			<section v-reveal class="life-card reveal-block">
 				<h3 class="life-card__title">{{ LIFE_TITLES.aboutMe }}</h3>
-				<p
-					v-for="(line, i) in ABOUT_ME"
-					:key="i"
-					v-letter-trail
-					class="life-card__line"
-					:class="{ 'life-card__lede': i === 0 }"
-				>
-					{{ line }}
-				</p>
+				<template v-for="(line, i) in ABOUT_ME" :key="i">
+					<PhotoDeck
+						v-if="i === PORTRAIT.beforeLine"
+						class="life-card__deck life-card__portrait"
+						:name="PORTRAIT.name"
+						:photos="PORTRAIT.photos"
+						:phase="phaseOf(PORTRAIT)"
+						:show-name="false"
+					>
+						<span class="life-card__flags">
+							<PixelFlag v-for="flag in PORTRAIT.flags" :key="flag" :country="flag" />
+						</span>
+					</PhotoDeck>
+					<p
+						v-letter-trail
+						class="life-card__line"
+						:class="{ 'life-card__lede': i === 0 }"
+					>
+						{{ line }}
+					</p>
+				</template>
 			</section>
 		</div>
 
@@ -22,7 +34,15 @@
 					<span class="life-card__dot" aria-hidden="true" />{{ LIFE_TITLES.dogs }}
 				</h3>
 				<template v-for="(line, i) in DOG_LINES" :key="i">
-					<DogDeck v-if="deckAt[i]" class="life-card__deck" :dog="deckAt[i]" />
+					<PhotoDeck
+						v-if="deckAt[i]"
+						class="life-card__deck"
+						:name="deckAt[i].name"
+						:photos="deckAt[i].photos"
+						:phase="phaseOf(deckAt[i])"
+					>
+						{{ deckAt[i].years }}
+					</PhotoDeck>
 					<p
 						v-letter-trail
 						class="life-card__line"
@@ -59,14 +79,26 @@
 </template>
 
 <script setup>
-	import { ABOUT_ME, DOG_LINES, DOGS, LIFE_SECTIONS, LIFE_TITLES } from '@/data/aboutLife'
+	import {
+		ABOUT_ME,
+		DOG_LINES,
+		DOGS,
+		LIFE_SECTIONS,
+		LIFE_TITLES,
+		PORTRAIT,
+	} from '@/data/aboutLife'
 	import { reveal as vReveal } from '@/directives/reveal'
 	import { letterTrail as vLetterTrail } from '@/directives/letterTrail'
-	import DogDeck from './DogDeck.vue'
+	import PhotoDeck from './PhotoDeck.vue'
+	import PixelFlag from './PixelFlag.vue'
 	import PlayOnceArt from './PlayOnceArt.vue'
 
 	// each dog's deck, keyed by the paragraph it floats beside
 	const deckAt = Object.fromEntries(DOGS.map(dog => [dog.beforeLine, dog]))
+
+	// decks spread over one beat, so two on screen never swap together
+	const DECKS = [PORTRAIT, ...DOGS]
+	const phaseOf = deck => DECKS.indexOf(deck) / DECKS.length
 </script>
 
 <style scoped lang="scss">
@@ -222,6 +254,13 @@
 		clear: right;
 	}
 
+	// inline, so the caption's own alignment places the row
+	.life-card__flags {
+		display: inline-flex;
+		gap: 0.45rem;
+		--flag-height: 0.8rem;
+	}
+
 	// About me has no accent of its own, so its trail takes the site's
 	@include letter-trail($yellow);
 
@@ -280,11 +319,17 @@
 			margin: 0 auto 1rem;
 		}
 
-		// photos need more room than the art; each heads the paragraphs about its dog
+		// the deck lays itself out as a row here; it heads the paragraphs about its subject
 		.life-card__deck {
 			float: none;
-			width: min(17rem, 85%);
-			margin: 0.6rem auto 1.4rem;
+			width: 100%;
+			margin: 0.4rem 0 1.4rem;
+		}
+
+		// no name to sit beside, so it stands alone, centred
+		.life-card__portrait {
+			width: min(11rem, 55%);
+			margin-inline: auto;
 		}
 
 		// Stacked, the art would split the opener from the paragraph it illustrates.
