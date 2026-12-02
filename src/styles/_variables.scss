@@ -72,7 +72,7 @@ $about-column: min(37rem, 94vw);
 $about-gutter: 4.6rem; // text inset; clears the emblem badge on the rail
 $about-gutter-mobile: 3.6rem;
 
-// Flag colours — factual national-flag imagery for the About timeline, not theme tokens.
+// Flag colours: factual national-flag imagery for WORK and LIFE, not theme tokens.
 $flag-fr-blue: #0055a4;
 $flag-fr-red: #ef4135;
 $flag-ch-red: #d52b1e;
@@ -80,6 +80,9 @@ $flag-lb-red: #ed1c24;
 $flag-lb-green: #007a3d;
 $flag-es-red: #aa151b;
 $flag-es-yellow: #f1bf00;
+$flag-br-green: #009c3b;
+$flag-br-yellow: #ffdf00;
+$flag-br-blue: #002776;
 
 // Terminal window chrome
 $terminal-chrome-border: #444;

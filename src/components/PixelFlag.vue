@@ -46,6 +46,26 @@
 			<rect class="c-lb-green" x="3" y="4" width="6" height="1" />
 			<rect class="c-lb-green" x="5" y="5" width="2" height="1" />
 		</svg>
+		<svg
+			v-else-if="country === 'brazil'"
+			class="pixel-flag__svg"
+			viewBox="0 0 12 8"
+			shape-rendering="crispEdges"
+		>
+			<rect class="c-br-green" x="0" y="0" width="12" height="8" />
+			<rect class="c-br-yellow" x="4" y="1" width="4" height="1" />
+			<rect class="c-br-yellow" x="2" y="2" width="8" height="1" />
+			<rect class="c-br-yellow" x="1" y="3" width="10" height="2" />
+			<rect class="c-br-yellow" x="2" y="5" width="8" height="1" />
+			<rect class="c-br-yellow" x="4" y="6" width="4" height="1" />
+			<!-- Globe: a blue disc crossed by the white band, rising left to right. -->
+			<rect class="c-br-blue" x="5" y="2" width="2" height="1" />
+			<rect class="c-br-blue" x="4" y="3" width="2" height="1" />
+			<rect class="c-white" x="6" y="3" width="2" height="1" />
+			<rect class="c-white" x="4" y="4" width="2" height="1" />
+			<rect class="c-br-blue" x="6" y="4" width="2" height="1" />
+			<rect class="c-br-blue" x="5" y="5" width="2" height="1" />
+		</svg>
 	</span>
 </template>
 
@@ -97,5 +117,14 @@
 	}
 	.c-es-yellow {
 		fill: $flag-es-yellow;
+	}
+	.c-br-green {
+		fill: $flag-br-green;
+	}
+	.c-br-yellow {
+		fill: $flag-br-yellow;
+	}
+	.c-br-blue {
+		fill: $flag-br-blue;
 	}
 </style>
