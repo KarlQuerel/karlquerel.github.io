@@ -144,7 +144,10 @@
 	$ring-px: 2px;
 	// on a phone the photo sits beside its caption, at about half the column
 	$row-photo: min(9.5rem, 46%);
+	// the air either side of the caption, so it keeps clear of the photo and still centres on the free space
 	$row-gap: 1rem;
+	// off Departure Mono's 11px grid on purpose: 11px is lost under a 16px name, 22px outranks it
+	$detail-size: 14px;
 
 	// A clip-path polygon with a pixel staircase cut into each corner, traced clockwise from the
 	// top-left corner's left edge; the other corners mirror it.
@@ -263,7 +266,7 @@
 	.deck__caption {
 		margin-top: 0.35rem;
 		font-family: $font-pixel;
-		font-size: px8(1);
+		font-size: px8(2);
 		text-align: center;
 		color: rgba($white, 0.85);
 		text-shadow: 0 1px 4px rgba($black, 0.9);
@@ -272,9 +275,9 @@
 	// the detail sits a step under the name, so a closed range and an open one read as a pair
 	.deck__detail {
 		display: block;
-		margin-top: 0.3rem;
+		margin-top: 0.6rem;
 		font-family: $font-terminal;
-		font-size: $type-prose-sm;
+		font-size: $detail-size;
 		color: $text-caption;
 	}
 
@@ -288,21 +291,15 @@
 		.deck--named {
 			display: grid;
 			grid-template-columns: $row-photo 1fr;
-			column-gap: $row-gap;
 			align-items: center;
 		}
 
-		// spans the pager's row too, so it centres on the photo alone
+		// centred in the free space beside the photo, and on the photo's row only, not the pager's
 		.deck--named .deck__caption {
 			grid-column: 2;
-			grid-row: 1 / span 2;
+			grid-row: 1;
 			margin-top: 0;
-			font-size: px8(2);
-			text-align: left;
-		}
-
-		.deck--named .deck__detail {
-			margin-top: 0.6rem;
+			padding-inline: $row-gap;
 		}
 	}
 
