@@ -119,7 +119,7 @@ Five aboard HERMES-8, one team, each in their own role suit.
    | Earth can no longer keep us. | Inside | A frosted shelter window; a gloved hand wipes it: grey, nothing moves (rhymes with the pod's frost at the wake) |
    | The survivors made peace, and spent what was left on leaving. | Ground | A salt-flat launch pad at night, a crowd behind a fence; liftoff, the camera tilts up with the column of light |
    | The Hermes Project: ten ships, ten worlds that might keep us. | Orbit | The light followed up from the pad climbs off the limb into orbit |
-   | ❓ Last card ("You fly HERMES-8." is a stand-in) | Orbit | HERMES-8 alone over the Earth, its lights on, the five suits at the airlock window; cut to black, Hermes: "Good morning." |
+   | ❓ Last card ("You fly HERMES-8." is a stand-in) | Orbit | HERMES-8 alone over the Earth, its lights on, the five suits at the airlock window; cut to black (Hermes's "Good morning, pilot." opens departure day) |
 
    - ✅ No fleet of ten in orbit, no shipyard line: it read wrong. The ten live in the card's words only, the picture
      ends on HERMES-8 alone (2026-11-25)
@@ -136,9 +136,14 @@ Five aboard HERMES-8, one team, each in their own role suit.
    - 🟡 Earth's radio scraps under the cards, no narrator: the same broadcasts become the clock after the wake
 3. ✅ Departure day, aboard HERMES-8 in Earth orbit: you wake in your bed in your own cabin (cabin 4), meet the crew,
    see Earth from the ship, prepare for the journey, enter your cryo pod. The safe tutorial.
+   ✅ The intro hands over in the dark (2026-12-03, built in the ship lab): Hermes says "Good morning, pilot." (it
+   says "pilot", so your name can stay open), your eyes open as the picture sharpens from big blocks to the game's
+   cells with one blink, you lie looking down the bed, and a walk key gets you up, sat on the edge then standing.
+   🟡 The helmet's gauge comes up only once you stand. 🟡 The bed is a greybox stand-in
    ✅ Through the canopy you watch HERMES-7 fly into its drive ring, the clamps close and it jumps, so the player
-   learns how the ships leave (2026-12-03). Entering your pod ends the day and cuts straight to the wake: HERMES-8's
-   own jump is never shown, the game stays first person
+   learns how the ships leave (2026-12-03). ✅ It goes once you have met all four (2026-12-03): Hermes calls everyone
+   to the canopy, the last time the five stand together, and the player cannot miss it. Entering your pod ends the
+   day and cuts straight to the wake: HERMES-8's own jump is never shown, the game stays first person
 4. ✅ The wake: you went under in Earth orbit and wake in orbit of the alien world (2026-11-23). The ship is barely
    working, things have turned bad. ✅ Without the crew (2026-12-03): the three went down to Yavis
 5. ❓ The acts after the wake. ✅ One of them lands on Yavis and the story goes on there (2026-12-03)
@@ -155,8 +160,8 @@ Around the wake:
   carry on from his work
 - 💭 The missing crew each leave a trail: the captain's marks, the engineer's half-finished repairs and voice on the
   radio, the medic's airlock and footprints
-- 💭 Two wakes that rhyme: the same room, the same Hermes line, wiping a fogged mirror on departure morning like
-  the pod's frost later
+- ✅ Two wakes that rhyme (2026-12-03): the same eyes opening; on departure morning Hermes greets you as its pilot,
+  at the wake it does not know you. 💭 Wiping a fogged mirror on departure morning like the pod's frost later
 
 ## The ship: HERMES-8
 
@@ -254,7 +259,8 @@ Built and played in the old 2D engine; kept here so nothing is lost. Look back a
       hand-offs and the radio
 - [ ] The wake and Act I in three.js
 - [ ] The drive ring for real: the wingtip latch, docked and torn (prototyped 2026-12-03 outside the repo)
-- [ ] HERMES-7 docking and jumping, seen through the canopy on departure day (Karl)
+- [ ] HERMES-7 docking and jumping, seen through the canopy on departure day (Karl), once you have met all four
+- [ ] Voice "Good morning, pilot." (`hermes-morning.mp3`, claude-voice) and a modelled bed for cabin 4
 - [ ] Put the Zvezda credit on the site
 - [ ] Hermes's final voice, Elena's voice
 - [ ] Lively Earth from the ship: satellites, other ships
