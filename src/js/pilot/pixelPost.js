@@ -1,6 +1,6 @@
 // The pilot's pixel pass: the scene drawn on the art grid, every cell snapped to the shot's palette, then
 // outlined where it stands in front of what lies beside it and glinted along a crease; an overlay then draws over
-// the finished cells.
+// the finished cells. Its focus blurs the picture into blocks and dims it, for eyes opening.
 
 import {
 	DepthTexture,
@@ -75,9 +75,13 @@ vec3 shade(vec2 frag){
   return col;
 }
 
+uniform float uBlock;
+uniform float uLight;
 void main(){
   vec2 frag = gl_FragCoord.xy;
-  gl_FragColor = vec4(${overlay ? 'overlay(shade(frag), frag)' : 'shade(frag)'}, 1.0);
+  vec3 col = shade(uBlock > 1.0 ? (floor(frag/uBlock) + 0.5)*uBlock : frag);
+  if (uLight < 1.0) col = palColor(nearestIndex(col*uLight));
+  gl_FragColor = vec4(${overlay ? 'overlay(col, frag)' : 'col'}, 1.0);
 }
 `
 
@@ -102,6 +106,8 @@ export function createPixelPost(
 			tDepth: { value: color.depthTexture },
 			tNormal: { value: normals.texture },
 			uRes: { value: [1, 1] },
+			uBlock: { value: 1 },
+			uLight: { value: 1 },
 			cameraNear: { value: camera.near },
 			cameraFar: { value: camera.far },
 			...(sky && {
@@ -124,6 +130,11 @@ export function createPixelPost(
 			color.setSize(width, height)
 			normals.setSize(width, height)
 			material.uniforms.uRes.value = [width, height]
+		},
+		// eyes opening: the picture in blocks `cells` cells wide, its light 0 (black) to 1, stepped on the palette
+		focus(cells, light) {
+			material.uniforms.uBlock.value = cells
+			material.uniforms.uLight.value = light
 		},
 		render(scene) {
 			// a scene may move its camera's planes (the ship lab steps aboard the hull it orbits)
