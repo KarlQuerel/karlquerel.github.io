@@ -9,7 +9,7 @@
 			:done="!booting"
 			:screen="scene"
 		/>
-		<p v-if="!moved" class="pilot__hint">{{ INTRO_WALK_HINT }}</p>
+		<p v-if="hint" class="pilot__hint">{{ hint }}</p>
 	</div>
 </template>
 
@@ -22,14 +22,16 @@
 	import { createShipLab } from '@/js/pilot/shipLab'
 	import { PILOT } from '@/constants/game/pilot'
 	import { WALK_KEYS } from '@/constants/intro/walk'
-	import { INTRO_WALK_HINT } from '@/data/gameIntro'
+	import { INTRO_WAKE_HINT, INTRO_WALK_HINT } from '@/data/gameIntro'
 
 	const props = defineProps({ scene: { type: String, required: true } })
 
 	// each scene by the param that opens it (GAME_SCENES)
 	const SCENES = { pilot: createCorridorPilot, ship: createShipLab }
 	const canvas = ref(null)
-	const moved = ref(false)
+	// the words under the scene: how to get up while lying awake, how to walk till the player first moves
+	const hint = ref(null)
+	const WAKING = { opening: null, lying: INTRO_WAKE_HINT, rising: null }
 	const input = { keys: new Set(), turn: [0, 0] }
 	const pilot = SCENES[props.scene]()
 	// the walk's keys, and any the scene adds of its own
@@ -43,7 +45,8 @@
 		resize: pilot.resize,
 		release: pilot.release,
 		frame(dt) {
-			if (pilot.walk.moved) moved.value = true
+			const waking = pilot.waking?.()
+			hint.value = waking ? WAKING[waking] : pilot.walk.moved ? null : INTRO_WALK_HINT
 			return pilot.frame(dt, input)
 		},
 	})
