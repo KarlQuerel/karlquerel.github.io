@@ -3,6 +3,9 @@
 // Under a walked scene until the player first moves.
 export const INTRO_WALK_HINT = 'WASD TO MOVE, CLICK TO LOOK AROUND'
 
+// In bed on departure morning, once the eyes are open.
+export const INTRO_WAKE_HINT = 'CLICK TO LOOK AROUND, W TO GET UP'
+
 // The intro's cards, each held across its shots (INTRO.shots), typed in with its `accent` lit.
 export const INTRO_CARDS = [
 	{ lead: '', accent: '2137.' },
