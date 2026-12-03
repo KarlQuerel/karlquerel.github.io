@@ -57,6 +57,10 @@ A space survival game with heavy choices, first person, pixel art, in the browse
   at the wake their pods stand open and empty and the lander is gone. They could not open your pod or Noor's.
   💭 Nor wait years for the failsafes. ✅ All three are alive on Yavis (2026-12-03); the player does not know it, nor
   what happened to them down there. ❓ Who flew the lander without you
+- ✅ Why they took the lander and not the ship (2026-12-03): it was the plan. The lander goes down to scout and the
+  mothership stays in orbit, the way home and the power for the two sealed pods; they meant to be back in days.
+  HERMES-8, run as an unmanned probe for 144 years, held little air and food for a waking crew, and restoring Hermes
+  is slow. The lander never came back
 - ❓ What the player is ultimately after, once they know
 
 GREEN was dropped on 2026-11-13: no message goes back to Earth, they only come in.
@@ -146,6 +150,9 @@ Around the wake:
 - ✅ What went wrong: the crew went down without you (2026-12-03; over a strike venting a flank, or something
   coming aboard)
 - ✅ HERMES-8 comes down: an act lands on Yavis (2026-12-03). The lander is gone, so you land the ship itself
+- ✅ Hermes gives the helm only to someone it knows (2026-12-03): the three never needed it, you do, so your landing
+  runs through restoring Hermes's memory. 💭 Ekko had started restoring it as upkeep and stopped when they left; you
+  carry on from his work
 - 💭 The missing crew each leave a trail: the captain's marks, the engineer's half-finished repairs and voice on the
   radio, the medic's airlock and footprints
 - 💭 Two wakes that rhyme: the same room, the same Hermes line, wiping a fogged mirror on departure morning like
