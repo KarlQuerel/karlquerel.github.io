@@ -1,7 +1,7 @@
-// The ship lab (dev only): HERMES-8 and its drive ring alone under the game's sky, lit by a sun. Outside, the
-// mouse swings the camera round them, W/S move it in and out, A/D and the side arrows swing it round. E steps
-// aboard at the stern, to walk a greybox of the inside to the cockpit in first person, the suit's gauge on the
-// helmet's glass (visor.js); E again steps back out.
+// The ship lab (dev only): HERMES-8 and its drive ring alone under the game's sky, lit by a sun. The player wakes
+// aboard in the bed in cabin 4 (shipWake), then walks the inside to the cockpit in first person, the suit's gauge on
+// the helmet's glass (visor.js). E steps out: the mouse swings the camera round the ship, W/S move it in and out,
+// A/D and the side arrows swing it round; E again steps back aboard.
 
 import {
 	Box3,
@@ -36,6 +36,7 @@ import { buildCryo } from './shipCryo.js'
 import { DRESSED, dressShip } from './shipHallway.js'
 import { onProp, placeProps } from './shipProps.js'
 import { BOUNDS, buildInterior, floorAt, standable } from './shipInterior.js'
+import { STAND, createWake } from './shipWake.js'
 import { createVisor, drainedMeters } from './visor.js'
 
 const { orbit, light, aboard } = SHIP_LAB
@@ -103,7 +104,7 @@ export function createShipLab() {
 	let crew = null
 	// the cryo bay, built for itself: its pods breathe
 	let cryo = null
-	let inside = false
+	let inside = true
 	let using = false
 	let calling = false
 	let time = 0
@@ -117,11 +118,9 @@ export function createShipLab() {
 	const view = { yaw: orbit.yaw, pitch: orbit.pitch, distance: orbit.frame }
 	// aboard: the walk in the ship's own frame (its x mirrored, as in the corridor pilot), the player's body on
 	// a stand that rides the floor under it
-	const walk = createWalk({
-		x: -aboard.start.at[0],
-		z: aboard.start.at[1],
-		heading: aboard.start.heading,
-	})
+	const walk = createWalk(STAND)
+	// the morning: asleep in cabin 4, Hermes's good morning, the eyes opening, a key to get up
+	const wake = createWake({ eye: aboard.eye, hermes: () => crew.morning() })
 	const stand = new Group()
 	// the suit's gauge, aboard only
 	const visor = createVisor()
@@ -162,13 +161,19 @@ export function createShipLab() {
 		keepInside(ship, aboard.hullInside)
 		new Box3().setFromObject(ship).getCenter(middle)
 		size = new Box3().setFromObject(scene).getSize(new Vector3()).length()
-		footprints = [...dressing.footprints, ...cast.footprints, ...cryo.footprints]
+		footprints = [
+			...dressing.footprints,
+			...cast.footprints,
+			...cryo.footprints,
+			wake.footprint,
+		]
 		scene.add(
 			buildInterior({ dressed: DRESSED }),
 			hall,
 			dressing.props,
 			cast.group,
 			cryo.group,
+			wake.bed,
 			stand
 		)
 		glass.clear()
@@ -199,7 +204,7 @@ export function createShipLab() {
 		scene.background = sky
 		await step('models')
 		body ??= await addPlayerBody(stand)
-		body.body.visible = inside
+		board(inside)
 		await step('body')
 		renderer.compile(scene, camera)
 	}
@@ -209,7 +214,6 @@ export function createShipLab() {
 		camera.fov = on ? aboard.fovDeg : SHIP_LAB.fovDeg
 		camera.near = on ? aboard.near : SHIP_LAB.near
 		camera.updateProjectionMatrix()
-		body.body.visible = on
 		for (const [material, outside] of glass) {
 			material.transparent = on || outside.transparent
 			material.opacity = on ? aboard.glass.opacity : outside.opacity
@@ -252,18 +256,26 @@ export function createShipLab() {
 
 	function frame(dt, input) {
 		time += dt
-		// E steps aboard or back out, once a press
+		// E steps out or back aboard, once a press; out of bed first
 		const use = pressed(input.keys, WALK_KEYS.use)
-		if (use && !using) board(!inside)
+		if (use && !using) {
+			wake.finish(walk)
+			board(!inside)
+		}
 		using = use
 		// H has Hermes say its next line, once a press
 		const call = pressed(input.keys, SHIP_HERMES.keys)
 		if (call && !calling) crew.hermes()
 		calling = call
-		if (inside) {
+		if (!inside) swing(dt, input.turn, input.keys)
+		else if (!wake.frame(dt, input.turn, input.keys, camera, walk))
 			stroll(dt, input.turn, input.keys)
-			visor.show(time, drainedMeters(time))
-		} else swing(dt, input.turn, input.keys)
+		// the body and the suit's gauge once the player is up
+		const up = inside && !wake.state()
+		body.body.visible = up
+		if (up) visor.show(time, drainedMeters(time))
+		else visor.hide()
+		posts.aboard.focus(...wake.focus())
 		// the crew hear the player aboard only, where they stand in the ship's own frame
 		crew.update(dt, inside ? { x: -walk.x, z: walk.z } : null, input.keys)
 		cryo.tick(time)
@@ -284,5 +296,5 @@ export function createShipLab() {
 
 	// Hermes's key and the helmet's on top of the walk's, for the page to pass on
 	const keys = [...SHIP_HERMES.keys, ...HELMET_OFF.keys]
-	return { boot: SHIP_LAB.boot, build, resize, frame, release, walk, keys }
+	return { boot: SHIP_LAB.boot, build, resize, frame, release, walk, keys, waking: wake.state }
 }
