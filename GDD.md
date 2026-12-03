@@ -46,10 +46,17 @@ A space survival game with heavy choices, first person, pixel art, in the browse
   other option, though loose pieces would have drifted off in 144 years
 - 🟡 Restoring Hermes's memory, block by block, is the progression: each block brings back logs, voices, doors
 - 🟡 Flares come back as a hazard after the wake
-- ✅ Noor died in her pod during the flare (2026-11-26): the youngest dies before seeing the world. ❓ How: asleep, the pod's air cut, or woken early by the flare into a ship whose Hermes did not know her,
-  living as long as her suit's air (her recordings a thread, the danger the player wakes into)
-- ✅ The crew do not wake together (2026-11-23). ❓ Whether the others woke before you, are still asleep, or both.
-  💭 Each failsafe runs on its own pod's battery, so the wakes are staggered by years
+- ✅ Noor is still asleep in her sealed pod at the wake (2026-12-03; replaces her death in the flare, 2026-11-26: had
+  she died, the crew would have given her body to space, not left it in the bay). Nobody can open a pod: only its own
+  failsafe does, and forcing one open kills the sleeper. ✅ She is alive (2026-12-03). ❓ Whether her pod opens during
+  the game. 💭 Its hardwired panel shows a battery bar and a slow pulse, so the player knows she lives, and her wake
+  is a clock
+- ✅ The crew do not wake together (2026-11-23). 💭 Each failsafe runs on its own pod's battery, so the wakes are
+  staggered by years
+- ✅ Elena, Henrik and Ekko woke before you and went down to Yavis in the lander, without their pilot (2026-12-03):
+  at the wake their pods stand open and empty and the lander is gone. They could not open your pod or Noor's.
+  💭 Nor wait years for the failsafes. ✅ All three are alive on Yavis (2026-12-03); the player does not know it, nor
+  what happened to them down there. ❓ Who flew the lander without you
 - ❓ What the player is ultimately after, once they know
 
 GREEN was dropped on 2026-11-13: no message goes back to Earth, they only come in.
@@ -83,7 +90,7 @@ Five aboard HERMES-8, one team, each in their own role suit.
 | ✅ Henrik | Captain, also security | Male, ex-soldier. Deep, aged voice |
 | ✅ Elena | Medic | Female, lost her son Sam in the war. Not killed right away (2026-11-17): when she dies is open |
 | ✅ Ekko | Engineer | Male |
-| ✅ Noor | Scientist | Young, just graduated. Dead before the wake: her pod failed in the flare (2026-11-26) |
+| ✅ Noor | Scientist | Young, just graduated. Still asleep in her sealed pod at the wake (2026-12-03) |
 | ✅ You | Pilot, lander and ship (2026-11-23) | Will have a voice (decide later). Name ❓ ("Four" was floated) |
 
 - 💭 Noor's thesis flagged the world they were sent to
@@ -129,17 +136,18 @@ Five aboard HERMES-8, one team, each in their own role suit.
    learns how the ships leave (2026-12-03). Entering your pod ends the day and cuts straight to the wake: HERMES-8's
    own jump is never shown, the game stays first person
 4. ✅ The wake: you went under in Earth orbit and wake in orbit of the alien world (2026-11-23). The ship is barely
-   working, things have turned bad. ❓ Whether the crew are there: reopened 2026-11-23, with or without them is open
-5. ❓ The acts after the wake
+   working, things have turned bad. ✅ Without the crew (2026-12-03): the three went down to Yavis
+5. ❓ The acts after the wake. ✅ One of them lands on Yavis and the story goes on there (2026-12-03)
 
 Around the wake:
 
 - ✅ You wipe the frost off the pod's glass with the mouse
 - 🟡 Low gravity in the wrecked ship, if possible
-- ❓ What went wrong: 💭 the crew went down without you, a strike vented a flank, or something came aboard
-- ❓ Whether HERMES-8 ever comes down, or Act I stays in orbit and the lander goes down
+- ✅ What went wrong: the crew went down without you (2026-12-03; over a strike venting a flank, or something
+  coming aboard)
+- ✅ HERMES-8 comes down: an act lands on Yavis (2026-12-03). The lander is gone, so you land the ship itself
 - 💭 The missing crew each leave a trail: the captain's marks, the engineer's half-finished repairs and voice on the
-  radio, the scientist's airlock and footprints
+  radio, the medic's airlock and footprints
 - 💭 Two wakes that rhyme: the same room, the same Hermes line, wiping a fogged mirror on departure morning like
   the pod's frost later
 
