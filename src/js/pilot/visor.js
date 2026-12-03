@@ -74,12 +74,13 @@ export const drainedMeters = time =>
 		})
 	)
 
-// the gauge: show() lights it from the meters; `overlay` is the pixel pass's
+// the gauge: show() lights it from the meters, hide() puts it out; `overlay` is the pixel pass's
 export function createVisor() {
 	const { at, segments, sides, low, blinkHz } = PILOT_VISOR
 	const { map, half, size } = layGauge()
 	const uniforms = {
 		uTime: { value: 0 },
+		uShown: { value: 1 },
 		uMeter: { value: new Vector2() },
 		tGauge: { value: map },
 	}
@@ -90,7 +91,9 @@ export function createVisor() {
 ${paletteConsts(names)}
 uniform sampler2D tGauge;
 uniform vec2 uMeter;
+uniform float uShown;
 vec3 overlay(vec3 col, vec2 frag){
+  if (uShown < 0.5) return col;
   vec2 p = floor(frag) - vec2(${at[0] - half}.0, ${at[1] - half}.0);
   if (p.x < 0.0 || p.y < 0.0 || p.x >= ${size}.0 || p.y >= ${size}.0) return col;
   vec4 g = texture2D(tGauge, (p + 0.5)/${size}.0);
@@ -110,8 +113,12 @@ vec3 overlay(vec3 col, vec2 frag){
 	return {
 		overlay: { glsl, uniforms },
 		show(time, meters) {
+			uniforms.uShown.value = 1
 			uniforms.uTime.value = time
 			uniforms.uMeter.value.set(...sides.map(({ meter }) => meters[meter]))
+		},
+		hide() {
+			uniforms.uShown.value = 0
 		},
 		dispose() {
 			map.dispose()
