@@ -1,6 +1,6 @@
 # HERMES: Game Design Document
 
-Updated 2026-11-26 · ✅ decided · 🟡 leaning or prototyped · ❓ open · 💭 proposed, no pick yet
+Updated 2026-12-03 · ✅ decided · 🟡 leaning or prototyped · ❓ open · 💭 proposed, no pick yet
 
 The one home of the game's design. Karl's Notion page is only the inbox: ideas land there, and each session folds
 them in here when asked. When something changes, move it and add one line on why.
@@ -39,6 +39,11 @@ A space survival game with heavy choices, first person, pixel art, in the browse
   144 years, logging Earth's broadcasts with no one to tell. Each pod has a hardwired failsafe, no computer, that wakes
   its sleeper when its power runs too low. At the wake Hermes does not know you ("Unknown person in the cryo bay.
   Identify yourself.")
+- ✅ The same flare broke the drive ring (2026-12-03): on arrival the ring was letting go of the ship when it hit, and
+  the ring tore. HERMES-8 can still fly within the Yavis system but can never leave it, for now: one flare, three
+  losses, and a star that keeps flaring with no way out. 🟡 Torn (the easier build, may change): the right clamp
+  never opened and still holds a stump of ring at the wake, seen from the canopy; a ring in drifting pieces is the
+  other option, though loose pieces would have drifted off in 144 years
 - 🟡 Restoring Hermes's memory, block by block, is the progression: each block brings back logs, voices, doors
 - 🟡 Flares come back as a hazard after the wake
 - ✅ Noor died in her pod during the flare (2026-11-26): the youngest dies before seeing the world. ❓ How: asleep, the pod's air cut, or woken early by the flare into a ship whose Hermes did not know her,
@@ -119,7 +124,10 @@ Five aboard HERMES-8, one team, each in their own role suit.
      over the terminator) and war debris tumbles past the lens at the opening
    - 🟡 Earth's radio scraps under the cards, no narrator: the same broadcasts become the clock after the wake
 3. ✅ Departure day, aboard HERMES-8 in Earth orbit: you wake in your bed in your own cabin (cabin 4), meet the crew,
-   see Earth from the ship, prepare for the journey, enter your cryo pod. The safe tutorial
+   see Earth from the ship, prepare for the journey, enter your cryo pod. The safe tutorial.
+   ✅ Through the canopy you watch HERMES-7 fly into its drive ring, the clamps close and it jumps, so the player
+   learns how the ships leave (2026-12-03). Entering your pod ends the day and cuts straight to the wake: HERMES-8's
+   own jump is never shown, the game stays first person
 4. ✅ The wake: you went under in Earth orbit and wake in orbit of the alien world (2026-11-23). The ship is barely
    working, things have turned bad. ❓ Whether the crew are there: reopened 2026-11-23, with or without them is open
 5. ❓ The acts after the wake
@@ -134,12 +142,16 @@ Around the wake:
   radio, the scientist's airlock and footprints
 - 💭 Two wakes that rhyme: the same room, the same Hermes line, wiping a fogged mirror on departure morning like
   the pod's frost later
-- 💭 HERMES-7 seen leaving from a window on departure day, so the player learns how the ships move
 
 ## The ship: HERMES-8
 
 - ✅ Exterior final (2026-11-15): "Spaceship PAK DA (K) TU-1600 Zvezda" by Ilya Shevchuk, CC BY 4.0, modified (no
-  markings, no missiles), scaled to 75 m, with an open halo drive ring and HERMES-8 lettered on one flank
+  markings, no missiles), scaled to 75 m, with a drive ring and HERMES-8 lettered on one flank
+- ✅ The drive ring (2026-12-03; replaces the open halo on two spars, 81 m across and pinned on): a detachable
+  faster-than-light stage the ship docks into. A blade-section halo 52 m across, open at the bottom, round the
+  ship's middle, holding it only by two clamps at the wingtips, so the belly stays free for the lander. One fine line
+  of light inside, the whole inner face lit when the drive runs. The ship flies nose first into the parked ring and
+  the clamps close
 - ✅ A ship that works in orbit, with a small landing module docked under its belly (2026-11-14)
 - ✅ One glass area only: the canopy over the mess ("too many holes" for anything more, 2026-11-16)
 - ✅ One main deck. Aft: engineering, dock & suits. Mid: cryo bay, med bay, lab, a flank hall on each side to five
@@ -226,6 +238,8 @@ Built and played in the old 2D engine; kept here so nothing is lost. Look back a
       alone in orbit (the ship GLBs are pushed since 2026-11-26); the launch pad; the water-truck line; the
       hand-offs and the radio
 - [ ] The wake and Act I in three.js
+- [ ] The drive ring for real: the wingtip latch, docked and torn (prototyped 2026-12-03 outside the repo)
+- [ ] HERMES-7 docking and jumping, seen through the canopy on departure day (Karl)
 - [ ] Put the Zvezda credit on the site
 - [ ] Hermes's final voice, Elena's voice
 - [ ] Lively Earth from the ship: satellites, other ships
