@@ -18,6 +18,7 @@ import { floorOf } from './shipInterior.js'
 
 const ROOM = Object.fromEntries(SHIP_LAYOUT.rooms.map(room => [room.id, room]))
 const middle = ([a, b]) => (a + b) / 2
+const voiced = src => Object.assign(new Audio(src), { preload: 'auto' })
 
 export async function addShipCrew() {
 	const { reach, foot } = SHIP_CREW_TALK
@@ -27,7 +28,7 @@ export async function addShipCrew() {
 			const [x, z] = [middle(room.x) + spec.at[0], middle(room.z) + spec.at[1]]
 			const rig = await clipRig(spec)
 			rig.body.position.set(x, floorOf(room, z), z)
-			const lines = spec.lines.map(src => Object.assign(new Audio(src), { preload: 'auto' }))
+			const lines = spec.lines.map(voiced)
 			const off = HELMET_OFF.clips.every(role => rig.can(role)) ? helmetRoutine(rig) : null
 			// `due` a line till they have said one this visit
 			return {
@@ -53,8 +54,9 @@ export async function addShipCrew() {
 		group.add(npc.lamp)
 	}
 	const ship = {
-		lines: SHIP_HERMES.lines.map(src => Object.assign(new Audio(src), { preload: 'auto' })),
+		lines: SHIP_HERMES.lines.map(voiced),
 		next: 0,
+		morning: voiced(SHIP_HERMES.morning),
 	}
 	// the line playing and who says it (no one: Hermes)
 	let speaking = null
@@ -124,6 +126,11 @@ export async function addShipCrew() {
 		hermes() {
 			hush()
 			play(next(ship), null)
+		},
+		// Hermes's good morning, as the player wakes
+		morning() {
+			hush()
+			play(ship.morning, null)
 		},
 		hush,
 	}
