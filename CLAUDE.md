@@ -1,6 +1,6 @@
 # CLAUDE.md — karlquerel.github.io
 
-Personal portfolio website. Vue 3 + Vite + Vue Router + Firebase + custom "void" SCSS design system (retro pixel aesthetic).
+Personal portfolio website. Vue 3 + Vite + Vue Router + custom "void" SCSS design system (retro pixel aesthetic).
 Deployed to GitHub Pages: CI publishes `dist/` to the `gh-pages` branch.
 
 ---
@@ -32,7 +32,6 @@ Non-negotiables:
 | Framework | Vue 3 (Composition API, `<script setup>`) |
 | Build | Vite 8 (Rolldown, default minifier) |
 | Routing | Vue Router 4 |
-| Backend/DB | Firebase 12 (`firestore/lite`) |
 | CSS | SCSS — custom "void" system: tokens in `_variables.scss`, `void-panel`/`void-button` mixins (pixel / retro aesthetic) |
 | Linting | ESLint 10, flat config in `eslint.config.js` (vue plugin, unused-imports, prettier) |
 | Formatting | Prettier 3 |
@@ -59,7 +58,7 @@ npm run deploy       # manual fallback — CI deploys every push to master
 `npm run build` runs `scripts/prerender.mjs` after Vite. It snapshots each route to a real file
 (`dist/about/index.html`, …) so GitHub Pages answers 200 instead of 404, writes `dist/404.html` from
 the pristine shell, and generates `dist/sitemap.xml`. Add a route to the site → add it to `ROUTES`
-there. Never prerender `/terminal`: it writes a Firebase visit on mount.
+there.
 
 ---
 
@@ -72,7 +71,7 @@ src/
   constants/      # hardcoded values (labels, config keys, animation tuning)
   data/           # page content as plain JS exports (about, sport, contact)
   directives/     # custom directives (e.g. v-reveal)
-  js/             # framework-free code: canvas/WebGL drawing, workers, math, Firebase (firebase-setup.js)
+  js/             # framework-free code: canvas/WebGL drawing, workers, math
   shaders/        # GLSL sources, imported as strings
   styles/         # global SCSS: _variables, _mixins, partials, main.scss
   App.vue
@@ -114,7 +113,6 @@ When touching existing code, always:
 - **Animations must feel 8-bit, but "stepped" applies narrowly.** Motion on its own clock is stepped — self-running CSS animation and hover transitions use `steps(2..6, end)` (flickers, blinks, alarm pulses, card reveals). Motion the user's hand drives, or that moves in world space, is **continuous**: scroll progress (`useScrollSections` hands out a raw float), the hero crawl, the planet's reveal and orbit, and desktop starfield drift. Quantising those does not read as retro, it reads as jank.
 - **The retro look comes from spatial quantisation, not frame cadence** — `image-rendering: pixelated`, a low sprite `resolution`, hard colour bands (`bandBlend`). A pixel grid moved smoothly still reads as 8-bit; the grid quantises the motion for you. Small dots moved by sub-pixel amounts or bitmap scaling get split into dim halves and blink out — so the starfield (`src/js/starfield.js`) places every star on a whole device pixel and zooms by moving stars apart, never by scaling a layer.
 - Font choices must remain pixel-compatible (no system-ui or sans-serif as primary). Fonts are self-hosted woff2 in `public/assets/fonts/` + `src/styles/_fonts.scss` — never re-add render-blocking font CDNs.
-- Firebase: prefer Firestore. The web config in `firebase-setup.js` is committed on purpose — those are public client identifiers (shipped in the bundle regardless); access control lives in Firestore security rules, not key secrecy.
 
 ---
 
@@ -154,7 +152,7 @@ When touching existing code, always:
 - Do not add another test framework — `npm test` is a Playwright smoke test (`tests/smoke.spec.js`, one render check per route). Extend it when adding a route; keep it passing.
 - Do not switch from Composition API to Options API.
 - Do not install new npm dependencies without asking — keep the bundle lean.
-- Do not modify `vite.config.js`, the route table in `src/main.js`, or Firebase config without good reason — these are load-bearing.
+- Do not modify `vite.config.js` or the route table in `src/main.js` without good reason — these are load-bearing.
 - Do not break `scripts/prerender.mjs` — it's what makes routes return 200 and keeps `dist/404.html` as the SPA fallback.
 - Do not leave TODO comments — either fix it now or open an issue.
 - Do not leave console.log statements in committed code.
