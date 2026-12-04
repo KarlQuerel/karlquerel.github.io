@@ -1,5 +1,5 @@
-// sport/terminal partials live in their route components: pulled in globally they would
-// render-block every page with CSS only two routes use
+// the sport partial lives in its route component: pulled in globally it would
+// render-block every page with CSS only one route uses
 @use 'fonts';
 @use 'layout';
 

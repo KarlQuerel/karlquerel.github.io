@@ -10,7 +10,6 @@ const ROUTES = [
 	{ path: '/about', title: 'Karl Querel • Software Engineer', lands: '/#work' },
 	{ path: '/contact', title: 'Karl Querel • Software Engineer', lands: '/#contact' },
 	{ path: '/sport', title: 'Sport • Karl Querel' },
-	{ path: '/terminal', title: 'Terminal • Karl Querel' },
 	{ path: '/under-construction', title: 'Under Construction • Karl Querel' },
 	// until it ships, the game's URL lands on the holding screen
 	GAME_SHIPPED
@@ -22,18 +21,6 @@ const ROUTES = [
 			},
 	{ path: '/definitely-not-a-page', title: '404 • Karl Querel' },
 ]
-
-// Keep the suite off the production counters: answer Firestore's REST calls with empty successes.
-test.beforeEach(async ({ page }) => {
-	await page.route('https://firestore.googleapis.com/**', route => {
-		const request = route.request()
-		const readTime = new Date().toISOString()
-		const body = new URL(request.url()).pathname.endsWith(':batchGet')
-			? (request.postDataJSON()?.documents ?? []).map(missing => ({ missing, readTime }))
-			: { commitTime: readTime, writeResults: [{ updateTime: readTime }] }
-		return route.fulfill({ json: body })
-	})
-})
 
 for (const route of ROUTES) {
 	test(`route ${route.path} renders cleanly`, async ({ page }) => {

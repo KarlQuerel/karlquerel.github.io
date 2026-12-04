@@ -5,22 +5,16 @@ import { prefersReducedMotion } from './composables/usePrefersReducedMotion.js'
 import { mayBoard } from './js/game/boarding.js'
 import App from './App.vue'
 
-// every route is lazy so the Firebase-carrying pages stay out of the entry chunk
+// every route is lazy so each page's weight stays out of the entry chunk
 const routes = [
 	{
 		// the landing journey: hero → WORK → LIFE → contact, one scroll-driven flight
 		path: '/',
 		component: () => import('./components/HomeJourney.vue'),
 	},
-	{
-		path: '/terminal',
-		component: () => import('./components/Terminal.vue'),
-		meta: { title: 'Terminal' },
-	},
 	// the old standalone pages fold into the journey's stations
 	{ path: '/about', redirect: { path: '/', hash: '#work' } },
 	{ path: '/contact', redirect: { path: '/', hash: '#contact' } },
-	{ path: '/secret_link', component: () => import('./components/SecretRedirect.vue') },
 	{
 		// unlisted personal page: reachable by URL, so it never warms on a public visit
 		path: '/sport',

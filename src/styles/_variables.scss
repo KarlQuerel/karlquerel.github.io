@@ -2,7 +2,6 @@
 @use 'breakpoints:' as breakpoints;
 
 // Colors
-$retro-green: #00ff00;
 $black: #000000;
 $white: #ffffff;
 $yellow: palette.$ember;
@@ -49,11 +48,8 @@ $font-readable:
 	Arial,
 	sans-serif;
 
-// Terminal phosphor default; the tints the `theme` command switches to live in constants/terminal.js.
+// LIFE's sports accent and the emblems' green.
 $phosphor-green: #33ff66;
-$terminal-text: #cfd2cf;
-$terminal-glass: rgba(8, 12, 8, 0.92);
-$terminal-titlebar: rgba(100, 100, 100, 0.5);
 
 // The scene's own pair, kept clear of the reserved gold so a category never reads as "current":
 // frost off the starlit ridge, sand off the planet's lit ground.
@@ -83,11 +79,6 @@ $flag-es-yellow: #f1bf00;
 $flag-br-green: #009c3b;
 $flag-br-yellow: #ffdf00;
 $flag-br-blue: #002776;
-
-// Terminal window chrome
-$terminal-chrome-border: #444;
-$terminal-dot-green: #27ca3f;
-$terminal-scrollbar-track: #111;
 
 // Large pixel heading shared across the personal pages, so page headings read as one size.
 $heading-pixel-size: 16px;

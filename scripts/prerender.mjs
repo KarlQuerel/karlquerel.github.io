@@ -4,10 +4,6 @@
 // every route fell back to 404.html — rendered fine, but answered HTTP 404, so
 // Google refused to index anything but `/`. A file per route fixes the status
 // code and gives each page its own title/description in search results.
-//
-// Routes flagged `render: false` get the plain shell instead of a snapshot —
-// /terminal writes a Firebase visit on mount, so rendering it here would log a
-// phantom visit on every build.
 
 import { chromium } from '@playwright/test'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -32,7 +28,6 @@ const ROUTES = [
 		dir: '',
 		title: 'Karl Querel • Software Engineer',
 		description: SUMMARY,
-		render: true,
 	},
 	{
 		// unlisted: still snapshotted so the URL answers 200, but kept out of the
@@ -42,7 +37,6 @@ const ROUTES = [
 		title: 'Sport • Karl Querel',
 		description:
 			'The weekly training split behind the code - how Karl Querel spends the hours away from a keyboard.',
-		render: true,
 		noindex: true,
 	},
 	{
@@ -51,16 +45,7 @@ const ROUTES = [
 		dir: 'under-construction',
 		title: 'Under Construction • Karl Querel',
 		description: 'Something is being built here.',
-		render: true,
 		noindex: true,
-	},
-	{
-		path: '/terminal',
-		dir: 'terminal',
-		title: 'Terminal • Karl Querel',
-		description:
-			"An interactive retro terminal - type a command and explore Karl Querel's site the long way round.",
-		render: false,
 	},
 ]
 
@@ -131,10 +116,6 @@ const page = await browser.newPage()
 // back as the source for a later route.
 const pages = []
 for (const route of ROUTES) {
-	if (!route.render) {
-		pages.push([route, shell])
-		continue
-	}
 	await page.goto(`http://localhost:${PORT}${route.path}`, { waitUntil: 'networkidle' })
 	await page.waitForSelector('#app *')
 	// Teleport output lands outside #app, which mount() never replaces: snapshotting it duplicates it.

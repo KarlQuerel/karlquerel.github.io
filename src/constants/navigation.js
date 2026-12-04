@@ -10,6 +10,6 @@ export const JOURNEY_STOPS = [
 // The GAME chip riding the journey chrome, one rung under the way-out chip.
 export const GAME_LINK = { to: '/under-construction', label: 'Game' }
 
-// The one-chip way home on the chromeless pages (terminal, 404, the game's
-// holding screen) — there is no navbar, and a page reached by link needs a door.
+// The one-chip way home on the chromeless pages (404, the game's holding
+// screen) — there is no navbar, and a page reached by link needs a door.
 export const HOME_LINK = { to: '/', label: 'Home' }
