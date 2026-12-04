@@ -1,10 +1,8 @@
-// The boot screen and the game intro's tones; the accent is the site's ember.
+// The boot screen and the game intro's tones.
 
-@use 'palette:' as palette;
 @use 'variables';
 
 $flyby-ink: #d7e3ef;
-$flyby-hot: palette.$ember;
 $flyby-void: #0b0d14;
 
 // a one-pixel hard outline: what 8-bit games did to keep text on a busy field

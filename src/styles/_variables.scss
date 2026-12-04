@@ -30,14 +30,11 @@ $type-prose-md: 16px;
 $type-title: 16px;
 $type-label: 8px;
 
-// Whole steps on each face's own grid: `clamp()` lands on fractional pixels and mush.
+// Whole 8px steps: `clamp()` lands on fractional pixels and mush.
 @function px8($steps) {
 	@return $steps * 8px;
 }
 
-@function px11($steps) {
-	@return $steps * 11px;
-}
 // Plain system stack, off-theme and only for /sport, which is read mid-set.
 $font-readable:
 	system-ui,
@@ -117,6 +114,3 @@ $breakpoint-desktop: breakpoints.$desktop;
 $ease-settle: cubic-bezier(0.2, 0.7, 0.2, 1);
 // A heavy body drifting into place: eases in from rest and settles long, so neither end jolts.
 $ease-drift: cubic-bezier(0.4, 0, 0.15, 1);
-
-// the game's endings: how far the picture darkens under the title
-$intro-veil: 0.55;
