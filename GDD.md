@@ -213,9 +213,11 @@ Built and played in the old 2D engine; kept here so nothing is lost. Look back a
 
 - ✅ Hermes, the ship, speaks through the suit wherever you are, never over the helmet radio
 - ✅ Humans are always heard through the helmet radio, never clean (a lighter, future radio)
-- ✅ Henrik: Brian (B17). Ekko: Chris (B16). Noor: Lily (B19)
-- 🟡 Hermes: Kokoro Heart with the ship sweep in the game today; Karl loved J7 (calm British male) and asked for a
-  female version: ❓ which one
+- ✅ Every character is recognisable by voice alone (Karl, 2026-12-04)
+- ✅ Henrik: Brian (B17). Ekko: Chris (B16). Noor: Jessica (B13), the youngest built-in, well clear of Elena's pitch
+  (2026-12-04: Lily read middle-aged)
+- ✅ Hermes: Daniel (B18), calm British male, through the ship sweep with a hint of vocoder, 0.12 (2026-12-04: Karl
+  wanted it a tiny bit more robotic)
 - ❓ Elena: an older voice (stand-in: Matilda)
 - 🟡 Hermes's lines degrade as the power goes
 - ❓ Final wording of every line (all lines so far are drafts)
@@ -262,9 +264,9 @@ Built and played in the old 2D engine; kept here so nothing is lost. Look back a
 - [ ] The wake and Act I in three.js
 - [ ] The broken halo at the wake (later, Karl 2026-12-04)
 - [ ] HERMES-7 docking and jumping, seen through the canopy on departure day (Karl), once you have met all four
-- [ ] Voice "Good morning, pilot." (`hermes-morning.mp3`, claude-voice) and a modelled bed for cabin 4
+- [ ] A modelled bed for cabin 4 (the good morning is voiced, 2026-12-04)
 - [ ] Put the Zvezda credit on the site
-- [ ] Hermes's final voice, Elena's voice
+- [ ] Elena's voice
 - [ ] Lively Earth from the ship: satellites, other ships
 - [ ] Moodboard
 - [ ] Check Blender for landscape composition
