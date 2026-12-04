@@ -19,8 +19,9 @@ const voice = (who, count = 3) =>
 
 export const SHIP_CREW_TALK = { reach: 2.6, foot: 0.35 }
 // Hermes, the ship, through the suit wherever the player is: each press of `keys` says its next line, over whoever
-// is talking. Its chosen voice (Kokoro Heart, ship + sweep) by claude-voice/hermes_game.py: three departure-day
-// lines, two from the wake, the three it was chosen on. `morning` its "Good morning, pilot." as the player wakes
+// is talking. Its chosen voice (ElevenLabs Daniel, ship sweep + a hint of vocoder) by claude-voice/hermes_game.py:
+// three departure-day lines, two from the wake, three test lines. `morning` its "Good morning, pilot." as the player
+// wakes
 export const SHIP_HERMES = {
 	keys: ['KeyH'],
 	lines: voice('hermes', 8),
