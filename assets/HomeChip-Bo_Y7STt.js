@@ -1,0 +1,1 @@
+import{E as e,N as t,R as n,V as r,m as i,t as a,v as o}from"./vendor-C9YpXbYM.js";import{a as s}from"./index-BojjL0bV.js";import{n as c}from"./navigation-DzP3cGIa.js";var l=s({__name:`HomeChip`,setup(s){return(s,l)=>(e(),i(n(a),{class:`home-chip`,to:n(c).to},{default:t(()=>[o(r(n(c).label),1)]),_:1},8,[`to`]))}},[[`__scopeId`,`data-v-8cfccae3`]]);export{l as t};
