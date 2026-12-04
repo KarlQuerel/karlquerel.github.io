@@ -24,11 +24,11 @@ export const SHIP_LAB = {
 	// the sky: a 2:1 equirect panorama baked onto PALETTE (scripts/sky/bake.mjs; credit in
 	// public/assets/CREDITS.txt)
 	sky: '/assets/game/sky/nebula.png',
-	// the ship first (the orbit's centre), then the ring: one frame for both, so loaded at one origin the
-	// ring sits round the stern. The ship is "Spaceship PAK DA (K) TU-1600 Zvezda" by Ilya Shevchuk, CC BY
-	// 4.0, modified (sketchfab.com/3d-models/spaceship-pak-da-k-tu-1600-zvezda-30e58a90fe874f21afdfaa5c4022b311):
-	// credit in public/assets/CREDITS.txt; the ring is ours
-	models: ['/assets/game/models/hermes8-ship.glb', '/assets/game/models/hermes8-ring.glb'],
+	// the ship (the orbit's centre; its drive ring is built in code, SHIP_RING): "Spaceship PAK DA (K) TU-1600
+	// Zvezda" by Ilya Shevchuk, CC BY 4.0, modified
+	// (sketchfab.com/3d-models/spaceship-pak-da-k-tu-1600-zvezda-30e58a90fe874f21afdfaa5c4022b311): credit in
+	// public/assets/CREDITS.txt
+	model: '/assets/game/models/hermes8-ship.glb',
 	// the models' plain materials, made to be repainted by name: each the palette colour nearest its own, the glass
 	// a visor
 	paint: {

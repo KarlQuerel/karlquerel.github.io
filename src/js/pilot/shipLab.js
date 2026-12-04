@@ -33,6 +33,7 @@ import { createPixelPost } from './pixelPost.js'
 import { addPlayerBody } from './playerBody.js'
 import { addShipCrew } from './shipCrew.js'
 import { buildCryo } from './shipCryo.js'
+import { buildRing } from './shipRing.js'
 import { DRESSED, dressShip } from './shipHallway.js'
 import { onProp, placeProps } from './shipProps.js'
 import { BOUNDS, buildInterior, floorAt, standable } from './shipInterior.js'
@@ -108,7 +109,7 @@ export function createShipLab() {
 	let using = false
 	let calling = false
 	let time = 0
-	// the orbit's centre, the ship's middle, and its scale, the diagonal of the box both models fill
+	// the orbit's centre, the ship's middle, and its scale, the diagonal of the box the ship and its ring fill
 	const middle = new Vector3()
 	let size = 1
 	const scene = new Scene()
@@ -147,17 +148,17 @@ export function createShipLab() {
 			})
 		posts = { outside: pass(SHIP_LAB.edges), aboard: pass(aboard.edges, visor.overlay) }
 		await step('context')
-		const [hall, dressing, cast, bay, ship, ...rest] = await Promise.all([
+		const [hall, dressing, cast, bay, ship] = await Promise.all([
 			dressShip(),
 			placeProps(),
 			addShipCrew(),
 			buildCryo(),
-			...SHIP_LAB.models.map(url => loadProp({ url, paint: SHIP_LAB.paint })),
+			loadProp({ url: SHIP_LAB.model, paint: SHIP_LAB.paint }),
 		])
 		crew = cast
 		cryo = bay
 		scene.clear()
-		scene.add(ship, ...rest)
+		scene.add(ship, buildRing())
 		keepInside(ship, aboard.hullInside)
 		new Box3().setFromObject(ship).getCenter(middle)
 		size = new Box3().setFromObject(scene).getSize(new Vector3()).length()
@@ -187,11 +188,10 @@ export function createShipLab() {
 		})
 		// the hull's materials, the glass and the cockpit's tub apart, each with the side it draws from outside
 		hull.clear()
-		for (const model of [ship, ...rest])
-			model.traverse(o => {
-				if (o.isMesh && !o.userData.inside && !aboard.glass.names.includes(o.material.name))
-					hull.set(o.material, o.material.side)
-			})
+		ship.traverse(o => {
+			if (o.isMesh && !o.userData.inside && !aboard.glass.names.includes(o.material.name))
+				hull.set(o.material, o.material.side)
+		})
 		const sun = new DirectionalLight(paletteHex(light.sun.color), light.sun.intensity)
 		sun.position.set(...light.sun.from)
 		const { sky: above, ground, intensity } = light.fill
