@@ -41,9 +41,9 @@ A space survival game with heavy choices, first person, pixel art, in the browse
   Identify yourself.")
 - ✅ The same flare broke the drive ring (2026-12-03): on arrival the ring was letting go of the ship when it hit, and
   the ring tore. HERMES-8 can still fly within the Yavis system but can never leave it, for now: one flare, three
-  losses, and a star that keeps flaring with no way out. 🟡 Torn (the easier build, may change): the right clamp
-  never opened and still holds a stump of ring at the wake, seen from the canopy; a ring in drifting pieces is the
-  other option, though loose pieces would have drifted off in 144 years
+  losses, and a star that keeps flaring with no way out. ❓ How the broken halo looks: later (Karl, 2026-12-04).
+  Drawn so far: torn, the right clamp never opened and still holds a stump of ring at the wake, seen from the canopy
+  (two segments, or half the halo); a ring in drifting pieces, though loose pieces would have drifted off in 144 years
 - 🟡 Restoring Hermes's memory, block by block, is the progression: each block brings back logs, voices, doors
 - 🟡 Flares come back as a hazard after the wake
 - ✅ Noor is still asleep in her sealed pod at the wake (2026-12-03; replaces her death in the flare, 2026-11-26: had
@@ -168,10 +168,12 @@ Around the wake:
 - ✅ Exterior final (2026-11-15): "Spaceship PAK DA (K) TU-1600 Zvezda" by Ilya Shevchuk, CC BY 4.0, modified (no
   markings, no missiles), scaled to 75 m, with a drive ring and HERMES-8 lettered on one flank
 - ✅ The drive ring (2026-12-03; replaces the open halo on two spars, 81 m across and pinned on): a detachable
-  faster-than-light stage the ship docks into. A blade-section halo 52 m across, open at the bottom, round the
-  ship's middle, holding it only by two clamps at the wingtips, so the belly stays free for the lander. One fine line
-  of light inside, the whole inner face lit when the drive runs. The ship flies nose first into the parked ring and
-  the clamps close
+  faster-than-light stage the ship docks into. ✅ The emitter halo (2026-12-04, Karl's pick over the blade halo):
+  eight blade segments with a light in every gap, open at the bottom, round the ship's middle. ✅ The gap latch
+  (2026-12-04, Karl: "very good", over a split halo, swept arms and a hold of light): 52 m across, it holds the ship
+  only by its wingtips, set in its 3 and 9 o'clock gaps where two jaws close on each, so the belly stays free for the
+  lander. One fine line of light inside, the whole inner face lit when the drive runs. The ship flies nose first into
+  the parked ring and the jaws close
 - ✅ A ship that works in orbit, with a small landing module docked under its belly (2026-11-14)
 - ✅ One glass area only: the canopy over the mess ("too many holes" for anything more, 2026-11-16)
 - ✅ One main deck. Aft: engineering, dock & suits. Mid: cryo bay, med bay, lab, a flank hall on each side to five
@@ -258,7 +260,7 @@ Built and played in the old 2D engine; kept here so nothing is lost. Look back a
       alone in orbit (the ship GLBs are pushed since 2026-11-26); the launch pad; the water-truck line; the
       hand-offs and the radio
 - [ ] The wake and Act I in three.js
-- [ ] The drive ring for real: the wingtip latch, docked and torn (prototyped 2026-12-03 outside the repo)
+- [ ] The broken halo at the wake (later, Karl 2026-12-04)
 - [ ] HERMES-7 docking and jumping, seen through the canopy on departure day (Karl), once you have met all four
 - [ ] Voice "Good morning, pilot." (`hermes-morning.mp3`, claude-voice) and a modelled bed for cabin 4
 - [ ] Put the Zvezda credit on the site
