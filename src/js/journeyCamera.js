@@ -96,15 +96,18 @@ export function skyZoom(p) {
 	return 1 + (span * (1 - (1 - u) ** 2)) / (2 - HERO_FLYBY.spoolUp)
 }
 
-// The right edge of a part's copy — its text runs, not its boxes: a centred title's box spans the column.
-export function textRight(part) {
+// The left and right edges of a part's copy — its text runs, not its boxes: a centred title's box spans the column.
+export function textSpan(part) {
 	const range = document.createRange()
 	const walker = document.createTreeWalker(part, NodeFilter.SHOW_TEXT)
+	let left = Infinity
 	let right = -Infinity
 	for (let node = walker.nextNode(); node; node = walker.nextNode()) {
 		if (!node.data.trim()) continue
 		range.selectNodeContents(node)
-		right = Math.max(right, range.getBoundingClientRect().right)
+		const box = range.getBoundingClientRect()
+		left = Math.min(left, box.left)
+		right = Math.max(right, box.right)
 	}
-	return right
+	return { left, right }
 }

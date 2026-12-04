@@ -3,12 +3,12 @@
 		<PlanetStage :cam="cam" :spin="spin" :light-yaw="lightYaw" :haze="haze" />
 		<!-- the journey's line: takes the camera sampler, not the camera, to aim its dive where the planet will be -->
 		<JourneyRoute ref="routeRef" :cam-at="camAt" />
-		<JourneyRail :active="activeStop" />
+		<JourneyRail :active="activeStop" :style="railStyle" />
 
 		<!-- Chrome that rides the whole flight once the hero has gone by: the name and a
 		     way to the far end of the journey. How far along you are is the rail's, on the left. -->
 		<div class="journey__chrome" :style="chromeStyle">
-			<RouterLink class="journey__mark" :to="JOURNEY_STOPS[0].to">
+			<RouterLink class="journey__mark" :style="markStyle" :to="JOURNEY_STOPS[0].to">
 				<span>{{ firstWords }}</span>
 				<span>{{ lastWord }}</span>
 			</RouterLink>
@@ -102,7 +102,7 @@
 	import { ABOUT_HEADINGS } from '@/data/about'
 	import { HOME_LANDING } from '@/data/heroLines'
 	import { clamp01, ramp, riseFall, smoothstep } from '@/js/math'
-	import { cameraSampler, camKeyframes, flown, skyZoom, textRight } from '@/js/journeyCamera'
+	import { cameraSampler, camKeyframes, flown, skyZoom, textSpan } from '@/js/journeyCamera'
 	import { useBackdropCover } from '@/composables/useBackdropCover'
 	import { useBackdropWarp } from '@/composables/useBackdropWarp'
 	import { useBoot } from '@/composables/useBoot'
@@ -167,12 +167,13 @@
 	const dims = ref({ trackH: 0, vh: 0, arrivalTop: 0, arrivalRun: 0 })
 	const camTrack = ref([])
 	const stops = ref([])
-	// Where the way-out chips stand off: a station whose copy runs under them (a phone's full-width
-	// column) is text on text. Spans in track px, from the station reaching the chips' foot to its
-	// leaving the top of the frame; measured, so a column wide enough on a tablet stands them off too.
-	const standOff = ref([])
+	// Where each corner of the chrome stands off: a station whose copy runs under it (a phone's
+	// full-width column) is text on text. Spans in track px, from the station reaching the corner to its
+	// leaving it; measured, so a desktop column clear of every corner never stands one off.
+	const standOff = ref({ cta: [], mark: [], rail: [] })
+	const CORNERS = { cta: '.journey__cta', mark: '.journey__mark', rail: '.rail' }
 
-	// A station's parts, judged apart: a title wide enough to run under the chips need not stand them
+	// A station's parts, judged apart: a title wide enough to run under a corner need not stand it
 	// off the column below it, which may well be clear.
 	const STATION_PARTS = ['.journey__station-head', '.journey__station-body']
 
@@ -209,19 +210,37 @@
 		camTrack.value = camKeyframes(portrait.value ? CAMERA_PORTRAIT : CAMERA, at)
 		// rail thresholds: a stop lights once its station crosses mid-viewport
 		stops.value = [0, at.workTop, at.lifeTop, at.arrivalTop]
-		const chips = [...track.querySelectorAll('.journey__cta')].map(el =>
-			el.getBoundingClientRect()
+		const parts = [workRef.value, lifeRef.value].map(station =>
+			STATION_PARTS.map(part => station.querySelector(part)).map(el => ({
+				el,
+				...textSpan(el),
+			}))
 		)
-		const chipLeft = Math.min(...chips.map(r => r.left))
-		const chipFoot = Math.max(...chips.map(r => r.bottom))
-		standOff.value = [workRef.value, lifeRef.value].flatMap(station => {
-			const under = STATION_PARTS.map(part => station.querySelector(part)).filter(
-				el => textRight(el) > chipLeft
-			)
-			return under.length
-				? [{ from: topOf(under[0]) - chipFoot, to: bottomOf(under.at(-1)) }]
-				: []
-		})
+		standOff.value = Object.fromEntries(
+			Object.entries(CORNERS).map(([corner, selector]) => {
+				// a hidden corner (the name on a phone) measures as no box and stands off nothing
+				const boxes = [...track.querySelectorAll(selector)]
+					.map(el => el.getBoundingClientRect())
+					.filter(box => box.width)
+				if (!boxes.length) return [corner, []]
+				const left = Math.min(...boxes.map(box => box.left))
+				const right = Math.max(...boxes.map(box => box.right))
+				const top = Math.min(...boxes.map(box => box.top))
+				const bottom = Math.max(...boxes.map(box => box.bottom))
+				const spans = parts.flatMap(station => {
+					const under = station.filter(part => part.left < right && part.right > left)
+					return under.length
+						? [
+								{
+									from: topOf(under[0].el) - bottom,
+									to: bottomOf(under.at(-1).el) - top,
+								},
+							]
+						: []
+				})
+				return [corner, spans]
+			})
+		)
 		// the route aims its dive through the camera just measured
 		routeRef.value?.measure(track)
 	}
@@ -316,34 +335,37 @@
 		return active
 	})
 
-	// held back through the hero, then along for the rest of the trip
-	const chromeStyle = computed(() => {
-		const t = smoothstep(ramp(pass.value, HERO_FLYBY.chromeFrom, HERO_FLYBY.chromeTo))
-		return { opacity: t.toFixed(3), visibility: t > 0.01 ? null : 'hidden' }
+	// shown 0 -> 1, and out of the way entirely once it is gone
+	const fade = shown => ({
+		opacity: shown.toFixed(3),
+		visibility: shown > 0.01 ? null : 'hidden',
 	})
 
-	// how clear the chips are of the stations they stand off: 1 in the open, 0 with one under them
-	const ctaClear = computed(() => {
+	// held back through the hero, then along for the rest of the trip
+	const chromeStyle = computed(() =>
+		fade(smoothstep(ramp(pass.value, HERO_FLYBY.chromeFrom, HERO_FLYBY.chromeTo)))
+	)
+
+	// how clear a corner is of the stations it stands off: 1 in the open, 0 with one under it
+	const clearOf = corner => {
 		const s = scrolled.value
-		const run = (JOURNEY.ctaStandOffVh / 100) * dims.value.vh || 1
+		const run = (JOURNEY.standOffVh / 100) * dims.value.vh || 1
 		let clearance = Infinity
-		for (const span of standOff.value) {
+		for (const span of standOff.value[corner]) {
 			clearance = Math.min(clearance, Math.max(span.from - s, s - span.to))
 		}
 		return smoothstep(clamp01(clearance / run))
-	})
+	}
 
 	// The way out goes once the descent starts, so the last stretch is the atmosphere and nothing else.
 	const ctaStyle = computed(() => {
 		const there = smoothstep(
 			ramp(arrivalProgress.value, ARRIVAL.ctaFadeStart, ARRIVAL.ctaFadeEnd)
 		)
-		const shown = (1 - there) * ctaClear.value
-		return {
-			opacity: shown.toFixed(3),
-			visibility: shown > 0.01 ? null : 'hidden',
-		}
+		return fade((1 - there) * clearOf('cta'))
 	})
+	const markStyle = computed(() => fade(clearOf('mark')))
+	const railStyle = computed(() => fade(clearOf('rail')))
 
 	// parked by KeepAlive the track is detached, and measures as a page of nothing
 	let parked = false

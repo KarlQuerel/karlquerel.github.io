@@ -22,9 +22,9 @@ export const JOURNEY = {
 	spark: { size: 3, shade: 'linen', fadeFrom: 0.009, fadeTo: 0.021 },
 	// Where the held stretch of the surface skim ends, as a fraction of the apex -> LIFE dock run.
 	skimHoldAt: 0.62,
-	// The way-out chips stand off a station whose copy runs under them (a phone's full-width column):
+	// The corner chrome (way-out chips, name, rail) stands off a station whose copy runs under it:
 	// the fade's run in vh, either side of the station.
-	ctaStandOffVh: 12,
+	standOffVh: 12,
 	// Where the camera finishes turning onto the approach axis (fraction of LIFE -> runway).
 	lineUpAt: 0.55,
 	// The deck thins as the camera's scale climbs: up close a checker over ground is not weather.
