@@ -103,7 +103,7 @@ export const CAREER_TIMELINE = [
 		url: 'https://zetra.com/',
 		current: true,
 		emblem: 'charger',
-		detail: 'Building the software behind EV charging and renewable energy.',
+		detail: 'Full-stack on EV charging, for businesses and drivers.',
 	},
 ]
 
