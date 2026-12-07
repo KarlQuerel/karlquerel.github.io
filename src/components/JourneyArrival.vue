@@ -28,24 +28,29 @@
 			</ul>
 
 			<!-- a console's title menu, not a web button: one item today, CONTINUE joins it once the game saves -->
-			<RouterLink
-				class="arrival__menu arrival__reveal"
-				:class="revealClass(MENU_INDEX)"
-				:to="GAME_MENU.to"
-			>
-				<svg
-					class="arrival__cursor"
-					viewBox="0 0 4 7"
-					shape-rendering="crispEdges"
-					aria-hidden="true"
+			<div class="arrival__game arrival__reveal" :class="revealClass(MENU_INDEX)">
+				<RouterLink
+					class="arrival__menu"
+					:to="GAME_MENU.to"
+					:aria-describedby="menuNote ? 'arrival-game-note' : undefined"
 				>
-					<rect x="0" y="0" width="1" height="7" />
-					<rect x="1" y="1" width="1" height="5" />
-					<rect x="2" y="2" width="1" height="3" />
-					<rect x="3" y="3" width="1" height="1" />
-				</svg>
-				{{ GAME_MENU.label }}
-			</RouterLink>
+					<svg
+						class="arrival__cursor"
+						viewBox="0 0 4 7"
+						shape-rendering="crispEdges"
+						aria-hidden="true"
+					>
+						<rect x="0" y="0" width="1" height="7" />
+						<rect x="1" y="1" width="1" height="5" />
+						<rect x="2" y="2" width="1" height="3" />
+						<rect x="3" y="3" width="1" height="1" />
+					</svg>
+					{{ GAME_MENU.label }}
+				</RouterLink>
+				<span v-if="menuNote" id="arrival-game-note" class="arrival__note">{{
+					menuNote
+				}}</span>
+			</div>
 
 			<!-- secondary action, pinned to the pin (not the page): only present at the planet -->
 			<a
@@ -68,6 +73,7 @@
 	import { RouterLink } from 'vue-router'
 	import { ARRIVAL } from '@/constants/journey'
 	import { BUG_REPORT, CONTACT_CHANNELS, CONTACT_HEADING, GAME_MENU } from '@/data/contact'
+	import { hasFinePointer } from '@/js/game/boarding'
 	import { riseFall, smoothstep } from '@/js/math'
 	import FlightDust from './FlightDust.vue'
 	import PageTitle from './PageTitle.vue'
@@ -89,6 +95,11 @@
 	const dustHeat = computed(() =>
 		smoothstep(riseFall(props.progress, ARRIVAL.heatFrom, ARRIVAL.heatFull, ARRIVAL.heatOut))
 	)
+
+	// the same open test as the holding screen, so the menu's note never contradicts it
+	const gameOpen = import.meta.env.GAME_SHIPPED || import.meta.env.DEV
+	const menuNote =
+		GAME_MENU.note[gameOpen ? 'open' : 'closed'][hasFinePointer() ? 'pointer' : 'touch']
 
 	// Behind the heading and every portal: the menu, then the chip last of all.
 	const MENU_INDEX = CONTACT_CHANNELS.length + 1
@@ -208,6 +219,17 @@
 		@include portal-row;
 	}
 
+	.arrival__game {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.25rem;
+		// a clear beat under the portals: the menu is its own thing, not a fourth label
+		margin-top: 3.5rem;
+	}
+
+	$menu-cursor-width: 0.5em;
+
 	// Pixel caps behind a blinking cursor, no frame: the keyline holds it off the sky like the heading.
 	.arrival__menu {
 		pointer-events: auto;
@@ -215,11 +237,9 @@
 		// baseline, not center: the caps stand on the baseline and the cursor is exactly their 7 cells tall
 		align-items: baseline;
 		gap: 1rem;
-		// a clear beat under the portals: the menu is its own thing, not a fourth label
-		margin-top: 3.5rem;
 		padding: 0.5rem 0.9rem;
 		font-family: $font-pixel;
-		// tracks the page heading rather than a size of its own: the menu must never outgrow it
+		// never the heading's desktop step: the contact channels stay the headline
 		font-size: $heading-pixel-size;
 		letter-spacing: 1px;
 		text-transform: uppercase;
@@ -230,11 +250,19 @@
 		@include pixel-keyline;
 	}
 
-	// up a whole 8px step with the heading, on the heading's own breakpoint
-	@media (min-width: $breakpoint-desktop) {
-		.arrival__menu {
-			font-size: $heading-pixel-size-lg;
-		}
+	// the cursor's empty twin on the right: the caps sit on the true centre, over the note and under the heading
+	.arrival__menu::after {
+		content: '';
+		width: $menu-cursor-width;
+	}
+
+	.arrival__note {
+		font-family: $font-pixel;
+		font-size: $type-label;
+		letter-spacing: 1px;
+		text-transform: uppercase;
+		color: $text-caption;
+		@include pixel-keyline;
 	}
 
 	// the selected item goes to full white, as a console menu highlights the row in hand
@@ -248,7 +276,7 @@
 		position: relative;
 		// the face draws its caps one cell above the baseline; the cursor climbs the same cell
 		top: -0.125em;
-		width: 0.5em;
+		width: $menu-cursor-width;
 		height: 0.875em;
 		fill: $yellow;
 		// zero-blur shadows on every side, one cell of the face: the keyline, for a shape text-shadow cannot reach
@@ -296,12 +324,17 @@
 		image-rendering: pixelated;
 	}
 
-	// The portals hold their row here (portal-row), so the menu keeps the size and the stand-off it
-	// has on desktop — at the portals' own label size it read as a fourth channel, not the way on.
 	@media (max-width: $breakpoint-mobile) {
 		// the pin can't scroll, so the whole arrival must fit a phone viewport in one frame
 		.arrival__content {
 			padding-top: $chrome-clearance-mobile;
+		}
+	}
+
+	// under the phone heading, yet above the 8px labels: at their size it read as a fourth channel
+	@media (max-width: $breakpoint-mobile) and (min-resolution: 2dppx) {
+		.arrival__menu {
+			font-size: $pixel-size-dense;
 		}
 	}
 </style>
