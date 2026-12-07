@@ -34,8 +34,16 @@ export const CONTACT_CHANNELS = [
 ]
 
 // The title menu under the portals: the game's door once the visitor has landed, on the same
-// route as the GAME chip so both move together when the game ships.
-export const GAME_MENU = { label: 'New game', to: GAME_LINK.to }
+// route as the GAME chip so both move together when the game ships. `note` is the line under it, by
+// whether the game is open and whether this visitor has a mouse (only they can board).
+export const GAME_MENU = {
+	label: 'New game',
+	to: GAME_LINK.to,
+	note: {
+		closed: { pointer: 'Coming soon', touch: 'Coming soon to desktop' },
+		open: { pointer: '', touch: 'Desktop only' },
+	},
+}
 
 // The bug-report chip pinned bottom-right: opens a prefilled GitHub issue.
 const ISSUE_BODY = ['### What happened?', '', '### Where?', '', '### Browser', ''].join('\n')
