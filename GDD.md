@@ -5,6 +5,32 @@ Updated 2026-12-10 · ✅ decided · 🟡 leaning or prototyped · ❓ open · �
 The one home of the game's design. Karl's Notion page is only the inbox: ideas land there, and each session folds
 them in here when asked. When something changes, move it and add one line on why.
 
+## Open questions (next story session)
+
+From the 2026-12-10 session. 💭 = Claude's pick, not decided. Once picked, move it into its section and drop the row.
+Then: one cleanup pass (stale lines, repeats, inline history, build notes out; about 2,000 words).
+
+The game in two parts 💭: **Part One, the ship** (find the crew, learn the truth; clock: the ship's power) and
+**Part Two, Yavis** (survive the world together; clock: the star). The reunion is the midpoint.
+
+| Question | Options | 💭 Pick |
+|---|---|---|
+| Acts I to III | I the wake (Hermes learns you) · II the records (memory blocks, Noor's choice, flares) · III the landing | As listed |
+| Acts IV to VI | IV the camp (the three, what the months did) · V trips out (ice, day side, life, the call sign) · VI the big flare | As listed |
+| Who flew the lander | Henrik by the manual · autopilot · Ekko | Henrik (he is the one hurt) |
+| When they left | days · months · years before your wake | Months (Ekko read your pod's battery bar) |
+| The planet | tidally locked, people in the dusk band, red sun that never moves · Earth-like · looks dead, isn't | Tidally locked (what a red-dwarf world really is) |
+| Life on Yavis | none · simple (mats, fronds) · complex, harmless · intelligent | Simple: alive but indifferent |
+| The three when found | all fine · Henrik hurt in the landing · split over waiting for you · one didn't make it | Henrik hurt |
+| Deaths on Yavis | none · Elena, late · your choices decide who | Your choices decide |
+| Part Two's goal | make a home (sealed shelters, air from ice) · follow the HERMES call sign in Hermes's records · leave | A home drives it; the call sign is the truth (the fleet) |
+| Part Two's clock | the star building to a big flare · supplies · Noor's pod | The star |
+| Endings | at the end of Part Two, set by your choices | Yes |
+| "Another world later" vs the torn ring | drop · fix the ring as an ending · sequel | Drop |
+| Departure month | June 2137 or later, or the wake lands in 2300 | September 2137, wake April 2301 |
+| Elena's row ("when she dies is open") | follows the deaths row | Alive on Yavis, may die there by your choices |
+| Release order | whole game · Part One first, Yavis as chapter two | Part One first (ends on the landing) |
+
 ---
 
 ## Pitch
