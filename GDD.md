@@ -1,6 +1,6 @@
 # HERMES: Game Design Document
 
-Updated 2026-12-03 · ✅ decided · 🟡 leaning or prototyped · ❓ open · 💭 proposed, no pick yet
+Updated 2026-12-10 · ✅ decided · 🟡 leaning or prototyped · ❓ open · 💭 proposed, no pick yet
 
 The one home of the game's design. Karl's Notion page is only the inbox: ideas land there, and each session folds
 them in here when asked. When something changes, move it and add one line on why.
@@ -44,31 +44,41 @@ A space survival game with heavy choices, first person, pixel art, in the browse
   losses, and a star that keeps flaring with no way out. ❓ How the broken halo looks: later (Karl, 2026-12-04).
   Drawn so far: torn, the right clamp never opened and still holds a stump of ring at the wake, seen from the canopy
   (two segments, or half the halo); a ring in drifting pieces, though loose pieces would have drifted off in 144 years
-- 🟡 Restoring Hermes's memory, block by block, is the progression: each block brings back logs, voices, doors
+- ✅ Restoring Hermes's memory, block by block, is the progression: each block brings back logs, voices, doors.
+  ✅ Which block comes back first is your choice, and each costs power: Earth's records, the crew's calls, the helm
+  (2026-12-10, a heavy choice)
 - 🟡 Flares come back as a hazard after the wake
 - ✅ Noor is still asleep in her sealed pod at the wake (2026-12-03; replaces her death in the flare, 2026-11-26: had
   she died, the crew would have given her body to space, not left it in the bay). Nobody can open a pod: only its own
-  failsafe does, and forcing one open kills the sleeper. ✅ She is alive (2026-12-03). ❓ Whether her pod opens during
-  the game. 💭 Its hardwired panel shows a battery bar and a slow pulse, so the player knows she lives, and her wake
+  failsafe does, and forcing one open kills the sleeper. ✅ She is alive (2026-12-03). ✅ Whether she wakes is your
+  choice (2026-12-10, a heavy choice): keep powering her pod and she sleeps on while you stay alone, or let it run low
+  so its failsafe wakes her, company that breathes your air. 💭 Its hardwired panel shows a battery bar and a slow pulse, so the player knows she lives, and her wake
   is a clock
 - ✅ The crew do not wake together (2026-11-23). 💭 Each failsafe runs on its own pod's battery, so the wakes are
   staggered by years
 - ✅ Elena, Henrik and Ekko woke before you and went down to Yavis in the lander, without their pilot (2026-12-03):
   at the wake their pods stand open and empty and the lander is gone. They could not open your pod or Noor's.
   💭 Nor wait years for the failsafes. ✅ All three are alive on Yavis (2026-12-03); the player does not know it, nor
-  what happened to them down there. ❓ Who flew the lander without you
+  what happened to them down there. ✅ They never came back because the landing was rough and broke the lander: they
+  are stranded on Yavis (2026-12-10). ✅ You learn they are alive from their calls, recorded unheard in Hermes's memory
+  beside Earth's broadcasts, and from the trail they left on Yavis (2026-12-10). ❓ Who flew the lander without you
 - ✅ Why they took the lander and not the ship (2026-12-03): it was the plan. The lander goes down to scout and the
-  mothership stays in orbit, the way home and the power for the two sealed pods; they meant to be back in days.
-  HERMES-8, run as an unmanned probe for 144 years, held little air and food for a waking crew, and restoring Hermes
-  is slow. The lander never came back
-- ❓ What the player is ultimately after, once they know
+  mothership stays in orbit, the way home and the power for the two sealed pods. HERMES-8, run as an unmanned probe
+  for 144 years, held little air and food for a waking crew, and restoring Hermes is slow. The lander never came back
+- ✅ Why nobody stayed aboard (2026-12-10; Karl: a crew normally leaves someone with the ship): Hermes is the one who
+  stays. The ships were built for the AI to hold orbit while the whole crew goes down, and Hermes had already held it
+  alone for 144 years. And anyone left aboard would breathe the air the two sleepers need when their pods wake: Ekko
+  read the battery bar on your pod, and they planned to be back up before it woke you. The rough landing broke that
+  plan. Their recorded calls say it (💭 "we left you the air")
+- ✅ What the player is after (2026-12-10): find the crew, and learn the truth: what happened to Earth, to the three,
+  to the fleet
 
 GREEN was dropped on 2026-11-13: no message goes back to Earth, they only come in.
 
 ## Pillars 🟡
 
 1. Survival: every move spends a meter
-2. Heavy choices: every choice costs something
+2. Heavy choices: every choice costs something (first two, 2026-12-10: Noor's wake, which memory block first)
 3. Immersion: nothing on screen the astronaut couldn't see
 
 ---
@@ -83,7 +93,8 @@ GREEN was dropped on 2026-11-13: no message goes back to Earth, they only come i
 - ❓ The fleet: if, when and how we learn what happened to the other ships
 - ❓ The candidate world: what it is like (the 2D prototype had a lake, fronds and a ridge)
 - ✅ Its name: Yavis 667 (2026-11-23)
-- ✅ Livable, and the crew land on it (2026-11-26)
+- ✅ Livable, and the crew land on it (2026-11-26). ✅ But its air is not breathable, so helmets stay on
+  (2026-12-10). It never had to be: the Project looked for water and warmth, air can be made
 
 ## Characters
 
@@ -98,8 +109,9 @@ Five aboard HERMES-8, one team, each in their own role suit.
 | ✅ You | Pilot, lander and ship (2026-11-23) | Will have a voice (decide later). Name ❓ ("Four" was floated) |
 
 - 💭 Noor's thesis flagged the world they were sent to
-- ❓ Whether the crew ever take their helmets off (a take-off routine exists on G in the ship lab; it looked weird
-  and would need real motion capture; "always helmets on" is the other option, 2026-11-18)
+- ✅ Helmets stay on, for everyone, the whole game: Yavis's air is not breathable (Karl, 2026-12-10: animating faces
+  is hard and slow; the take-off routine on G in the ship lab looked weird). Indoors too, by procedure (2026-12-10): suits stay on
+  until the jump on departure day, the ship's air is unsafe after 144 years, the camp's air is too scarce to trust
 
 ## Structure
 
@@ -146,7 +158,8 @@ Five aboard HERMES-8, one team, each in their own role suit.
    day and cuts straight to the wake: HERMES-8's own jump is never shown, the game stays first person
 4. ✅ The wake: you went under in Earth orbit and wake in orbit of the alien world (2026-11-23). The ship is barely
    working, things have turned bad. ✅ Without the crew (2026-12-03): the three went down to Yavis
-5. ❓ The acts after the wake. ✅ One of them lands on Yavis and the story goes on there (2026-12-03)
+5. ❓ The acts after the wake. ✅ One of them lands on Yavis and the story goes on there (2026-12-03).
+   ✅ Reaching the three is a start, not the end: a long part on Yavis follows (Karl, 2026-12-10)
 
 Around the wake:
 
@@ -158,7 +171,7 @@ Around the wake:
 - ✅ Hermes gives the helm only to someone it knows (2026-12-03): the three never needed it, you do, so your landing
   runs through restoring Hermes's memory. 💭 Ekko had started restoring it as upkeep and stopped when they left; you
   carry on from his work
-- 💭 The missing crew each leave a trail: the captain's marks, the engineer's half-finished repairs and voice on the
+- ✅ The crew left a trail on Yavis (2026-12-10). 💭 Each leaves their own, aboard and below: the captain's marks, the engineer's half-finished repairs and voice on the
   radio, the medic's airlock and footprints
 - ✅ Two wakes that rhyme (2026-12-03): the same eyes opening; on departure morning Hermes greets you as its pilot,
   at the wake it does not know you. 💭 Wiping a fogged mirror on departure morning like the pod's frost later
