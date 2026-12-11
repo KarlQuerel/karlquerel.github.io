@@ -1,35 +1,22 @@
 # HERMES: Game Design Document
 
-Updated 2026-12-10 · ✅ decided · 🟡 leaning or prototyped · ❓ open · 💭 proposed, no pick yet
+Updated 2026-12-11 · ✅ decided · 🟡 leaning or prototyped · ❓ open · 💭 proposed, no pick yet
 
 The one home of the game's design. Karl's Notion page is only the inbox: ideas land there, and each session folds
 them in here when asked. When something changes, move it and add one line on why.
 
 ## Open questions (next story session)
 
-From the 2026-12-10 session. 💭 = Claude's pick, not decided. Once picked, move it into its section and drop the row.
+Updated 2026-12-11. 💭 = Claude's pick, not decided. Once picked, move it into its section and drop the row.
 Then: one cleanup pass (stale lines, repeats, inline history, build notes out; about 2,000 words).
-
-The game in two parts 💭: **Part One, the ship** (find the crew, learn the truth; clock: the ship's power) and
-**Part Two, Yavis** (survive the world together; clock: the star). The reunion is the midpoint.
 
 | Question | Options | 💭 Pick |
 |---|---|---|
-| Acts I to III | I the wake (Hermes learns you) · II the records (memory blocks, Noor's choice, flares) · III the landing | As listed |
-| Acts IV to VI | IV the camp (the three, what the months did) · V trips out (ice, day side, life, the call sign) · VI the big flare | As listed |
-| Who flew the lander | Henrik by the manual · autopilot · Ekko | Henrik (he is the one hurt) |
-| When they left | days · months · years before your wake | Months (Ekko read your pod's battery bar) |
-| The planet | tidally locked, people in the dusk band, red sun that never moves · Earth-like · looks dead, isn't | Tidally locked (what a red-dwarf world really is) |
-| Life on Yavis | none · simple (mats, fronds) · complex, harmless · intelligent | Simple: alive but indifferent |
-| The three when found | all fine · Henrik hurt in the landing · split over waiting for you · one didn't make it | Henrik hurt |
-| Deaths on Yavis | none · Elena, late · your choices decide who | Your choices decide |
-| Part Two's goal | make a home (sealed shelters, air from ice) · follow the HERMES call sign in Hermes's records · leave | A home drives it; the call sign is the truth (the fleet) |
-| Part Two's clock | the star building to a big flare · supplies · Noor's pod | The star |
-| Endings | at the end of Part Two, set by your choices | Yes |
-| "Another world later" vs the torn ring | drop · fix the ring as an ending · sequel | Drop |
-| Departure month | June 2137 or later, or the wake lands in 2300 | September 2137, wake April 2301 |
-| Elena's row ("when she dies is open") | follows the deaths row | Alive on Yavis, may die there by your choices |
-| Release order | whole game · Part One first, Yavis as chapter two | Part One first (ends on the landing) |
+| What Yavis is like | tidally locked (a lit side, a dark side, people in the dusk band, a red sun that never moves) · Earth-like day and night · looks dead, isn't | Tidally locked: realistic for a red dwarf, three zones from one rule, one fixed light |
+| Life on Yavis | none · simple, nothing that moves (dark plants, mats) · animals · intelligent | Simple, nothing that moves: makes "can it keep you?" a real test, no rigs to animate |
+| How to settle the look | a moodboard round: the candidates rendered in the game's pixel look | Yes, before Act IV |
+| Act IV: where the three are | a camp by the lander · stuck and stranded somewhere | After Yavis's look |
+| If Yavis can't keep you | back to orbit to repair the ring, if it can be · scout other worlds · stay anyway | Open |
 
 ---
 
@@ -57,7 +44,8 @@ A space survival game with heavy choices, first person, pixel art, in the browse
 - ✅ Timeline, in years after departure: arrival due at 19; last human voice received at 117; last automated message
   received at 141; wake at 163 years 7 months. Yavis 667 lies 23.6 light years from Earth, so each message is
   23.6 years old when it arrives
-- ❓ The departure month: June 2137 or later, or the wake lands in 2300, a round year (2026-11-25)
+- ✅ HERMES-8 leaves in September 2137, so the wake falls in April 2301 (2026-12-11; June or later keeps the wake off
+  the round 2300)
 - 💭 Hermes kept logging Earth's broadcasts while the crew slept, so 141 years of messages wait in the ship's memory
 - ✅ Why the ship did not wake the crew at year 19 (2026-11-26; replaces a grain of dust cutting the one cable to the
   pods, hard to believe and nothing to uncover): on arrival a flare from Yavis's red dwarf burned out the wake
@@ -73,7 +61,8 @@ A space survival game with heavy choices, first person, pixel art, in the browse
 - ✅ Restoring Hermes's memory, block by block, is the progression: each block brings back logs, voices, doors.
   ✅ Which block comes back first is your choice, and each costs power: Earth's records, the crew's calls, the helm
   (2026-12-10, a heavy choice)
-- 🟡 Flares come back as a hazard after the wake
+- 🟡 Flares come back as a hazard after the wake. ✅ On Yavis the star is the clock: its flares build up to a big one
+  (2026-12-11)
 - ✅ Noor is still asleep in her sealed pod at the wake (2026-12-03; replaces her death in the flare, 2026-11-26: had
   she died, the crew would have given her body to space, not left it in the bay). Nobody can open a pod: only its own
   failsafe does, and forcing one open kills the sleeper. ✅ She is alive (2026-12-03). ✅ Whether she wakes is your
@@ -87,7 +76,9 @@ A space survival game with heavy choices, first person, pixel art, in the browse
   💭 Nor wait years for the failsafes. ✅ All three are alive on Yavis (2026-12-03); the player does not know it, nor
   what happened to them down there. ✅ They never came back because the landing was rough and broke the lander: they
   are stranded on Yavis (2026-12-10). ✅ You learn they are alive from their calls, recorded unheard in Hermes's memory
-  beside Earth's broadcasts, and from the trail they left on Yavis (2026-12-10). ❓ Who flew the lander without you
+  beside Earth's broadcasts, and from the trail they left on Yavis (2026-12-10). ✅ Henrik flew it, following the
+  manual: without their pilot the landing went wrong, and he was hurt in it (2026-12-11). ✅ They left months before
+  you woke (2026-12-11)
 - ✅ Why they took the lander and not the ship (2026-12-03): it was the plan. The lander goes down to scout and the
   mothership stays in orbit, the way home and the power for the two sealed pods. HERMES-8, run as an unmanned probe
   for 144 years, held little air and food for a waking crew, and restoring Hermes is slow. The lander never came back
@@ -98,6 +89,8 @@ A space survival game with heavy choices, first person, pixel art, in the browse
   plan. Their recorded calls say it (💭 "we left you the air")
 - ✅ What the player is after (2026-12-10): find the crew, and learn the truth: what happened to Earth, to the three,
   to the fleet
+- ✅ On Yavis, find out whether it can really keep you (2026-12-11). ❓ If it can't: back to orbit to repair the drive
+  ring, if it can be, and scout other worlds?
 
 GREEN was dropped on 2026-11-13: no message goes back to Earth, they only come in.
 
@@ -115,11 +108,13 @@ GREEN was dropped on 2026-11-13: no message goes back to Earth, they only come i
 - ✅ The great water nuclear war depleted the planet; famine and nuclear winter followed; Earth can no longer keep us
 - ✅ The war's sides belong to the intro only, not to the story
 - ✅ The Hermes Project: ten ships, each sent to scout a candidate world; HERMES-8 is yours
-- 🟡 More than one planet: the ship carries you on to another world later in the game
+- ❓ More than one planet: the ship carries you on to another world later in the game (only if Yavis fails its test
+  and the ring can be repaired, 2026-12-11)
 - ❓ The fleet: if, when and how we learn what happened to the other ships
 - ❓ The candidate world: what it is like (the 2D prototype had a lake, fronds and a ridge)
 - ✅ Its name: Yavis 667 (2026-11-23)
-- ✅ Livable, and the crew land on it (2026-11-26). ✅ But its air is not breathable, so helmets stay on
+- ✅ Livable on the Project's readings, and the crew land on it (2026-11-26); whether it really is, is Part Two's
+  question (2026-12-11). ✅ Its air is not breathable, so helmets stay on
   (2026-12-10). It never had to be: the Project looked for water and warmth, air can be made
 
 ## Characters
@@ -129,7 +124,7 @@ Five aboard HERMES-8, one team, each in their own role suit.
 | Who | Role | Notes |
 |---|---|---|
 | ✅ Henrik | Captain, also security | Male, ex-soldier. Deep, aged voice |
-| ✅ Elena | Medic | Female, lost her son Sam in the war. Not killed right away (2026-11-17): when she dies is open |
+| ✅ Elena | Medic | Female, lost her son Sam in the war. Alive on Yavis (2026-12-03); whether she dies there follows your choices (2026-12-11) |
 | ✅ Ekko | Engineer | Male |
 | ✅ Noor | Scientist | Young, just graduated. Still asleep in her sealed pod at the wake (2026-12-03) |
 | ✅ You | Pilot, lander and ship (2026-11-23) | Will have a voice (decide later). Name ❓ ("Four" was floated) |
@@ -184,8 +179,21 @@ Five aboard HERMES-8, one team, each in their own role suit.
    day and cuts straight to the wake: HERMES-8's own jump is never shown, the game stays first person
 4. ✅ The wake: you went under in Earth orbit and wake in orbit of the alien world (2026-11-23). The ship is barely
    working, things have turned bad. ✅ Without the crew (2026-12-03): the three went down to Yavis
-5. ❓ The acts after the wake. ✅ One of them lands on Yavis and the story goes on there (2026-12-03).
-   ✅ Reaching the three is a start, not the end: a long part on Yavis follows (Karl, 2026-12-10)
+5. ✅ The game in two parts (2026-12-11; reaching the three is a start, not the end, Karl 2026-12-10). The reunion is
+   the midpoint.
+   - **Part One, the ship**: find the crew, learn the truth. Clock: the ship's power
+     - ✅ Act I, the wake: Hermes learns who you are (its first memory block, not a choice)
+     - ✅ Act II, the records: memory blocks in your order, Noor's choice, flares; ends when you get the helm
+     - ✅ Act III, the landing: you land HERMES-8, the landing they could not make without you
+   - **Part Two, Yavis**: find out whether it can keep you. Clock: the star
+     - ✅ Act IV, the three: what the months did to them. ❓ A camp by the lander, or found stuck and stranded
+       somewhere: how, and what it looks like (Karl, 2026-12-11)
+     - ✅ Act V, trips out: the night side's ice, the scorched day side, life, the call sign's source, the tests of
+       whether Yavis can keep you
+     - ✅ Act VI, the big flare: the star at its worst
+   - ✅ Who dies on Yavis follows your choices (2026-12-11)
+   - ✅ The endings come at the end of Part Two, set by your choices: who lived, who is awake, what you know
+     (2026-12-11)
 
 Around the wake:
 
@@ -291,6 +299,7 @@ Built and played in the old 2D engine; kept here so nothing is lost. Look back a
   credit are local only until the credit is on the site
 - Characters and motions from Mixamo (fine in a game; raw files never redistributed)
 - Voices from the ElevenLabs free plan are personal use: a paid plan is needed if the game is ever sold
+- ✅ Part One ships first, Yavis follows as chapter two (2026-12-11): Part One ends on the landing
 - Props modelled in Blender by script (scripts/blender/), materials named for the game's paints
 
 ## Backlog (not design)
