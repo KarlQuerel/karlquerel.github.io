@@ -9,11 +9,15 @@ them in here when asked. When something changes, move it and add one line on why
 
 Updated 2026-12-11. 💭 = Claude's pick, not decided. Once picked, move it into its section and drop the row.
 Then: one cleanup pass (stale lines, repeats, inline history, build notes out; about 2,000 words).
+Yavis's look: moodboard at https://claude.ai/artifact/EBGbTQN4VbKyctEM3xtYbP (owner-only); in the game on
+`/game?ship&at=yavis` (dev server, hold E to step out; a flare every 22 s).
 
 | Question | Options | 💭 Pick |
 |---|---|---|
 | What Yavis is like | tidally locked (a lit side, a dark side, people in the dusk band, a red sun that never moves) · Earth-like day and night · looks dead, isn't | Tidally locked: realistic for a red dwarf, three zones from one rule, one fixed light. Karl liked the moodboard frames (2026-12-11) |
 | Life on Yavis | none · simple, nothing that moves (dark plants, mats) · animals · intelligent | Simple, nothing that moves: makes "can it keep you?" a real test, no rigs to animate |
+| Earth from orbit (departure day) | build next: the intro's 3D Earth below the ship, our Sun, the Milky Way sky (the nebula stays Yavis's) · later | Build it next, the pair to Yavis's view |
+| How the ship sees Yavis | low orbit over the dusk band (built: the star on the limb, only the ground under the ship shows) · higher orbit, the whole planet as a ball (the star leaves the ship's frame) | Low for the ship scene; the whole planet as an approach shot at the wake |
 | Act IV: where the three are | a camp by the lander · stuck and stranded somewhere | After Yavis's look |
 | If Yavis can't keep you | back to orbit to repair the ring, if it can be · scout other worlds · stay anyway | Open |
 
