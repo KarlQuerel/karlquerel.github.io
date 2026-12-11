@@ -12,9 +12,8 @@ Then: one cleanup pass (stale lines, repeats, inline history, build notes out; a
 
 | Question | Options | 💭 Pick |
 |---|---|---|
-| What Yavis is like | tidally locked (a lit side, a dark side, people in the dusk band, a red sun that never moves) · Earth-like day and night · looks dead, isn't | Tidally locked: realistic for a red dwarf, three zones from one rule, one fixed light |
+| What Yavis is like | tidally locked (a lit side, a dark side, people in the dusk band, a red sun that never moves) · Earth-like day and night · looks dead, isn't | Tidally locked: realistic for a red dwarf, three zones from one rule, one fixed light. Karl liked the moodboard frames (2026-12-11) |
 | Life on Yavis | none · simple, nothing that moves (dark plants, mats) · animals · intelligent | Simple, nothing that moves: makes "can it keep you?" a real test, no rigs to animate |
-| How to settle the look | a moodboard round: the candidates rendered in the game's pixel look | Yes, before Act IV |
 | Act IV: where the three are | a camp by the lander · stuck and stranded somewhere | After Yavis's look |
 | If Yavis can't keep you | back to orbit to repair the ring, if it can be · scout other worlds · stay anyway | Open |
 
@@ -112,6 +111,8 @@ GREEN was dropped on 2026-11-13: no message goes back to Earth, they only come i
   and the ring can be repaired, 2026-12-11)
 - ❓ The fleet: if, when and how we learn what happened to the other ships
 - ❓ The candidate world: what it is like (the 2D prototype had a lake, fronds and a ridge)
+- ✅ No moon: a world this close to its red dwarf can't hold a big one. Its sister planets show as bright points in
+  the sky (2026-12-11)
 - ✅ Its name: Yavis 667 (2026-11-23)
 - ✅ Livable on the Project's readings, and the crew land on it (2026-11-26); whether it really is, is Part Two's
   question (2026-12-11). ✅ Its air is not breathable, so helmets stay on
@@ -279,7 +280,8 @@ Built and played in the old 2D engine; kept here so nothing is lost. Look back a
 - ✅ Modern sci-fi, minimal premium product design: no greebles, chrome reads cartoonish
 - ✅ One crew helmet for everyone, in the suits' slate and oxblood; each role's colour on the suit panels and the
   visor (medic cream, scientist rime, engineer brass, captain oxblood)
-- ✅ The baked darker nebula is the alien world's sky, not Earth's (2026-11-25). 🟡 Earth orbit's sky is the real
+- ✅ The baked darker nebula is the alien world's sky, not Earth's (2026-11-25): seen from orbit and at night on
+  Yavis, hidden by a bright day sky (2026-12-11). 🟡 Earth orbit's sky is the real
   Milky Way (NASA's star map, baked 2026-11-25), dark as orbit photos show it: mostly black, the Milky Way a faint
   band, pale stars. The sky itself tells the player how far they went when the nebula replaces it at the wake.
   The intro has it; the ship lab (departure day) still has the nebula
