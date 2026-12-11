@@ -22,8 +22,10 @@ import {
 	WebGLRenderer,
 } from 'three'
 import { HELMET_OFF } from '../../constants/game/helmetOff.js'
+import { PILOT_BEAM } from '../../constants/game/pilot.js'
 import { SHIP_HERMES } from '../../constants/game/shipCrew.js'
 import { SHIP_LAB } from '../../constants/game/shipLab.js'
+import { YAVIS_ORBIT } from '../../constants/game/yavisOrbit.js'
 import { WALK, WALK_KEYS } from '../../constants/intro/walk.js'
 import { PALETTE, paletteHex } from '../../constants/palette.js'
 import { breathe, createWalk, lookWalk, stepWalk } from '../intro/walk.js'
@@ -39,6 +41,7 @@ import { onProp, placeProps } from './shipProps.js'
 import { BOUNDS, buildInterior, floorAt, standable } from './shipInterior.js'
 import { STAND, createWake } from './shipWake.js'
 import { createVisor, drainedMeters } from './visor.js'
+import { createYavisOrbit } from './yavisOrbit.js'
 
 const { orbit, light, aboard } = SHIP_LAB
 const RIGHT = [...WALK_KEYS.strafeRight, ...WALK_KEYS.turnRight]
@@ -90,6 +93,13 @@ export function createShipLab() {
 	// where the walk may stand (its x mirrored, as in the corridor pilot): in a room or a doorway, `body` m clear
 	// of the walls and of every prop's footprint
 	let footprints = []
+	// Yavis below and its star, on ?ship&at=yavis: a preview of the wake's sky (departure day's otherwise)
+	const yavis =
+		new URLSearchParams(location.search).get(YAVIS_ORBIT.param) === YAVIS_ORBIT.value
+			? createYavisOrbit()
+			: null
+	const grid = { width: 1, height: 1 }
+	let sunlight = null
 	const deck = {
 		halfWidth: Math.max(...BOUNDS.x.map(Math.abs)),
 		back: BOUNDS.z[0],
@@ -192,10 +202,16 @@ export function createShipLab() {
 			if (o.isMesh && !o.userData.inside && !aboard.glass.names.includes(o.material.name))
 				hull.set(o.material, o.material.side)
 		})
-		const sun = new DirectionalLight(paletteHex(light.sun.color), light.sun.intensity)
-		sun.position.set(...light.sun.from)
-		const { sky: above, ground, intensity } = light.fill
-		scene.add(sun, new HemisphereLight(paletteHex(above), paletteHex(ground), intensity))
+		const lit = yavis?.light ?? light
+		sunlight = new DirectionalLight(paletteHex(lit.sun.color), lit.sun.intensity)
+		if (yavis) sunlight.position.copy(yavis.star)
+		else sunlight.position.set(...light.sun.from)
+		const { sky: above, ground, intensity } = lit.fill
+		scene.add(sunlight, new HemisphereLight(paletteHex(above), paletteHex(ground), intensity))
+		if (yavis) {
+			scene.add(yavis.group)
+			camera.layers.enable(PILOT_BEAM.layer)
+		}
 		const pmrem = new PMREMGenerator(renderer)
 		scene.environment = pmrem.fromEquirectangular(sky).texture
 		scene.environmentIntensity = light.sky
@@ -227,6 +243,8 @@ export function createShipLab() {
 
 	function resize({ width, height }) {
 		renderer.setSize(width, height, false)
+		grid.width = width
+		grid.height = height
 		camera.aspect = width / height
 		camera.updateProjectionMatrix()
 		for (const post of Object.values(posts)) post.resize(width, height)
@@ -280,6 +298,10 @@ export function createShipLab() {
 		crew.update(dt, inside ? { x: -walk.x, z: walk.z } : null, input.keys)
 		cryo.tick(time)
 		input.turn[0] = input.turn[1] = 0
+		if (yavis) {
+			camera.updateMatrixWorld()
+			sunlight.intensity = yavis.light.sun.intensity * yavis.update(camera, grid, time)
+		}
 		const post = inside ? posts.aboard : posts.outside
 		post.render(scene)
 		return true
@@ -291,6 +313,7 @@ export function createShipLab() {
 		sky?.dispose()
 		for (const post of Object.values(posts ?? {})) post.dispose()
 		visor.dispose()
+		yavis?.dispose()
 		renderer?.dispose()
 	}
 
